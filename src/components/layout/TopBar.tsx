@@ -8,6 +8,7 @@ import { useProgress } from "@/services/progress";
 import { audio } from "@/services/audio/audio-manager";
 import { useState } from "react";
 import { ParentGate } from "./ParentGate";
+import { unlockParents } from "@/services/parent-session";
 
 function StarCount() {
   const stars = useProgress((p) => p.stars);
@@ -90,7 +91,7 @@ export function TopBar() {
           </IconButton>
         </div>
       </div>
-      <ParentGate open={gate} onClose={() => setGate(false)} onPass={() => router.push("/parents/")} />
+      <ParentGate open={gate} onClose={() => setGate(false)} onPass={() => { unlockParents(); router.push("/parents/"); }} />
     </header>
   );
 }
@@ -131,7 +132,7 @@ export function BottomBar() {
           </button>
         </div>
       </nav>
-      <ParentGate open={gate} onClose={() => setGate(false)} onPass={() => router.push("/parents/")} />
+      <ParentGate open={gate} onClose={() => setGate(false)} onPass={() => { unlockParents(); router.push("/parents/"); }} />
     </>
   );
 }

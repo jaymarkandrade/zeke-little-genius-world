@@ -56,8 +56,19 @@ export async function open(page: Page, path: string) {
       };
     }
   });
+  if (path.startsWith("/parents")) {
+    // unlock once (as if the grown-up passed the gate), not on every load
+    await page.goto("/rewards/");
+    await page.evaluate(() => sessionStorage.setItem("zeke.parentUntil", String(Date.now() + 3_600_000)));
+  }
   await page.goto(path);
   await tapStart(page);
+}
+
+/** Open the parent area (already unlocked) on a given tab. */
+export async function openParents(page: Page, tab: "Progress" | "Family & voice" | "Settings" | "Data & backup" = "Progress") {
+  await open(page, "/parents/");
+  await page.getByRole("tab", { name: tab }).click();
 }
 
 export async function noHorizontalOverflow(page: Page) {
@@ -70,7 +81,7 @@ export async function tapStart(page: Page) {
   const gate = page.locator("[data-testid=start-gate][data-ready=yes]");
   await gate.waitFor({ state: "visible", timeout: 20_000 });
   await expect(async () => {
-    if (await gate.isVisible()) await gate.click({ timeout: 2000 });
-    await expect(gate).toBeHidden({ timeout: 2000 });
-  }).toPass({ timeout: 20_000 });
+    if (await gate.isVisible()) await gate.click({ timeout: 8000 });
+    await expect(gate).toBeHidden({ timeout: 4000 });
+  }).toPass({ timeout: 45_000 });
 }

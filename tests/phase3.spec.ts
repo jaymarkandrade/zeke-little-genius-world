@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { open, watch } from "./helpers";
+import { open, openParents, watch } from "./helpers";
 import path from "node:path";
 
 async function celebrate(page: Page) {
@@ -85,7 +85,7 @@ test("family: who am I quiz to celebration", async ({ page }) => {
 });
 
 test("parents: upload a portrait photo, it replaces the cartoon, and persists", async ({ page }) => {
-  await open(page, "/parents/");
+  await openParents(page, "Family & voice");
   await page.getByTestId("portrait-mama").setInputFiles(path.join("public", "icons", "icon-512.png"));
   await expect(page.locator("main img").first()).toBeVisible({ timeout: 10_000 });
   await page.goto("/learn/family/learn/");
@@ -95,7 +95,7 @@ test("parents: upload a portrait photo, it replaces the cartoon, and persists", 
 });
 
 test("parents: album photos show in My Family Album", async ({ page }) => {
-  await open(page, "/parents/");
+  await openParents(page, "Family & voice");
   await page.getByTestId("album-input").setInputFiles([path.join("public", "icons", "icon-192.png"), path.join("public", "icons", "icon-512.png")]);
   await expect(page.getByText("2 photos")).toBeVisible({ timeout: 10_000 });
   await page.goto("/learn/family/album/");
@@ -104,10 +104,11 @@ test("parents: album photos show in My Family Album", async ({ page }) => {
 });
 
 test("parents: pronunciation can be changed and is kept", async ({ page }) => {
-  await open(page, "/parents/");
+  await openParents(page, "Family & voice");
   const input = page.locator("label", { hasText: "Yzekiel" }).locator("input").first();
   await input.fill("Ee-zeh-kyel");
   await page.reload();
   await page.locator("[data-testid=start-gate][data-ready=yes]").click();
+  await page.getByRole("tab", { name: "Family & voice" }).click();
   await expect(page.locator("label", { hasText: "Yzekiel" }).locator("input").first()).toHaveValue("Ee-zeh-kyel");
 });

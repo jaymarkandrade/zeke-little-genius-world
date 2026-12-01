@@ -183,14 +183,16 @@ test("progress & settings persist across reloads", async ({ page }) => {
   await page.locator('[data-color="red"]').click();
   // wait until it is actually written to IndexedDB
   await expect.poll(() => page.evaluate(() => new Promise<number>((r) => { const q = indexedDB.open("zeke-world"); q.onsuccess = () => { const g = q.result.transaction("kv").objectStore("kv").get("progress"); g.onsuccess = () => r(g.result?.explored?.colors?.length ?? 0); g.onerror = () => r(0); }; q.onerror = () => r(0); })), { timeout: 10_000 }).toBeGreaterThan(0);
+  await page.evaluate(() => sessionStorage.setItem("zeke.parentUntil", String(Date.now() + 3_600_000)));
   await page.goto("/parents/");
   await tapStart(page);
+  await expect(page.locator('[data-cat-row="colors"]')).toContainText(/[1-9]d* of 11 explored/);
+  await page.getByRole("tab", { name: "Settings" }).click();
   await page.getByLabel("Calm mode (fewer animations)").check();
   await page.reload();
   await tapStart(page);
+  await page.getByRole("tab", { name: "Settings" }).click();
   await expect(page.getByLabel("Calm mode (fewer animations)")).toBeChecked();
-  const explored = await page.locator("tr", { hasText: "Colors" }).locator("td").nth(1).textContent();
-  expect(Number(explored)).toBeGreaterThanOrEqual(1);
 });
 
 test("parent gate: hold then answer", async ({ page }, info) => {

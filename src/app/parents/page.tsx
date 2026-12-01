@@ -5,17 +5,51 @@ import { FamilySettings } from "@/components/family/FamilySettings";
 import { CATEGORIES } from "@/data/categories";
 import { FAMILY } from "@/data/family";
 import { DEFAULT_SETTINGS, resetSettings, updateSettings, useSettings } from "@/services/settings";
-import { resetProgress, useProgress } from "@/services/progress";
+import { resetProgress } from "@/services/progress";
+import { Dashboard } from "@/components/parents/Dashboard";
+import { DataManager } from "@/components/parents/DataManager";
+import { ParentGate } from "@/components/layout/ParentGate";
+import { parentUnlocked, unlockParents, lockParents } from "@/services/parent-session";
+import { useRouter } from "next/navigation";
+import { useAudioUnlocked } from "@/services/audio/audio-manager";
+import { BarChart3, Users, SlidersHorizontal, HardDrive, LogOut } from "lucide-react";
 import { audio, say } from "@/services/audio/audio-manager";
 
+const TABS = [
+  { id: "progress", name: "Progress", icon: BarChart3 },
+  { id: "family", name: "Family & voice", icon: Users },
+  { id: "settings", name: "Settings", icon: SlidersHorizontal },
+  { id: "data", name: "Data & backup", icon: HardDrive },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
 /**
- * Phase 1 parent area: essential settings + a progress summary.
- * (The full dashboard — history, recordings, photos, backups — is Phase 5.)
- * Reached only through the parent gate.
+ * Parent dashboard. Protected by the parent gate even when the URL is typed directly
+ * (the unlock lasts for this browser tab until "Lock" or 30 minutes).
  */
 export default function Parents() {
+  const router = useRouter();
+  const [ok, setOk] = useState<boolean | null>(null);
+  const started = useAudioUnlocked();
+  useEffect(() => setOk(parentUnlocked()), []);
+  if (ok === null) return null;
+  if (!ok)
+    return (
+      <ParentGate
+        open={started}
+        onClose={() => router.push("/")}
+        onPass={() => {
+          unlockParents();
+          setOk(true);
+        }}
+      />
+    );
+  return <ParentArea onLock={() => { lockParents(); router.push("/"); }} />;
+}
+
+function ParentArea({ onLock }: { onLock: () => void }) {
   const s = useSettings();
-  const p = useProgress();
+  const [tab, setTab] = useState<Tab>("progress");
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     const load = () => setVoices(audio.listVoices());
@@ -26,9 +60,6 @@ export default function Parents() {
     };
   }, []);
 
-  const ready = CATEGORIES.filter((c) => c.ready);
-  const todayMin = Object.entries(p.minutesByDay).sort().pop()?.[1] ?? 0;
-
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 px-3 pb-10 sm:px-6">
       <h1 className="text-3xl font-bold">For Mama &amp; Papa</h1>
@@ -36,38 +67,25 @@ export default function Parents() {
         Everything here stays on this device. Nothing is sent anywhere. Learner: <b>{FAMILY.child.full}</b> (&ldquo;{FAMILY.child.nickname}&rdquo;).
       </p>
 
-      <Card title="Progress">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Stars" value={p.stars} />
-          <Stat label="Badges" value={p.badges.length} />
-          <Stat label="Games finished" value={Object.values(p.activities).reduce((n, a) => n + a.completions, 0)} />
-          <Stat label="Minutes (latest day)" value={todayMin} />
-        </div>
-        <table className="mt-4 w-full text-left">
-          <thead>
-            <tr className="text-sm text-ink-soft">
-              <th className="py-1">Area</th>
-              <th>Explored</th>
-              <th>Answers right</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ready.map((c) => {
-              const acts = Object.entries(p.activities).filter(([k]) => k.startsWith(c.id + "/"));
-              const tries = acts.reduce((n, [, a]) => n + a.tries, 0);
-              const ok = acts.reduce((n, [, a]) => n + a.correct, 0);
-              return (
-                <tr key={c.id} className="border-t border-ink/10">
-                  <td className="py-2 font-semibold">{c.title}</td>
-                  <td>{p.explored[c.id]?.length ?? 0}</td>
-                  <td>{tries ? `${Math.round((ok / tries) * 100)}% of ${tries}` : "—"}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </Card>
+      <div className="sticky top-[4.5rem] z-10 -mx-1 flex gap-1.5 overflow-x-auto rounded-2xl bg-cream/90 p-1 backdrop-blur sm:top-20" role="tablist" aria-label="Parent sections">
+        {TABS.map(({ id, name, icon: I }) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex h-12 shrink-0 items-center gap-1.5 rounded-xl px-3 font-bold ${tab === id ? "bg-ink text-white" : "bg-white"}`}>
+            <I className="h-5 w-5" /> {name}
+          </button>
+        ))}
+        <button type="button" onClick={onLock} className="ml-auto flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 font-bold" aria-label="Lock the parent area">
+          <LogOut className="h-5 w-5" /> Lock
+        </button>
+      </div>
 
+      {tab === "progress" && (
+        <Card title="Zeke's learning">
+          <Dashboard />
+        </Card>
+      )}
+
+      {tab === "settings" && (
+      <>
       <Card title="Sound & voice">
         <Toggle label="Sound" on={s.soundOn} set={(v) => updateSettings({ soundOn: v })} />
         <Toggle label="Background music" on={s.musicOn} set={(v) => updateSettings({ musicOn: v })} />
@@ -124,10 +142,20 @@ export default function Parents() {
         </fieldset>
       </Card>
 
-      <Card title="Family, names & voice">
-        <FamilySettings />
-      </Card>
+      </>
+      )}
 
+      {tab === "family" && (
+        <Card title="Family, names & voice">
+          <FamilySettings />
+        </Card>
+      )}
+
+      {tab === "data" && (
+        <>
+          <Card title="Backup, recordings & artwork">
+            <DataManager />
+          </Card>
       <Card title="About">
         <p className="text-ink-soft">Illustrations, music and Leo are original. Real animal and vehicle sounds come from Wikimedia Commons.</p>
         <Link href="/parents/credits/" className="self-start rounded-xl bg-cream px-4 py-3 font-bold shadow-pop-sm">
@@ -146,6 +174,8 @@ export default function Parents() {
         </div>
         <p className="text-sm text-ink-soft">Defaults: speech speed {DEFAULT_SETTINGS.speechRate}, break reminder {DEFAULT_SETTINGS.breakReminderMinutes} min.</p>
       </Card>
+        </>
+      )}
     </div>
   );
 }

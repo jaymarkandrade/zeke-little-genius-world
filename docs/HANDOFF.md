@@ -1,7 +1,7 @@
 # HANDOFF — read this first
 
-Status as of 2026-12-01: **Phases 1–4 built** (Foundation, Discovery, Zeke personalization, Super Brain Adventure). All 20 categories are live.
-Next: Phase 5 (full parent dashboard: activity history, time spent, most-used, needs-practice, backup/restore, recordings list).
+Status as of 2026-12-01: **Phases 1–5 built** (Foundation, Discovery, Zeke personalization, Super Brain Adventure, Parent experience).
+Next: Phase 6 (PWA install guide, offline-ready indicator + "download everything", performance, accessibility, final polish).
 
 ## How to run
 `npm run dev` → http://localhost:3000. `npm run build` → static `out/` (~106 pages). Tests: `npx playwright test --workers=2`
@@ -68,6 +68,18 @@ Next: Phase 5 (full parent dashboard: activity history, time spent, most-used, n
 - **Patterns** (6): colour, shape, picture patterns (AB → AAB/ABB → ABC as he improves), sound patterns, small–bigger–
   biggest, pattern master (mixed).
 - No game claims to measure intelligence; wording is play-only.
+
+### Phase 5 — Parent experience (`/parents/`)
+- The page is gated even when the URL is typed directly (`services/parent-session.ts`: unlock lasts 30 min in this tab;
+  "Lock" ends it). Tabs: Progress · Family & voice · Settings · Data & backup.
+- **Progress** (`components/parents/Dashboard.tsx`, data from `services/insights.ts`): stars, games finished, minutes this
+  week, days played; minutes-per-day bar chart (last 14 days, hover/tap tooltip, table view); explored x-of-y per
+  category with first-try %, most played, "could use more practice" (≥6 tries, <70% first try), recent achievements,
+  badges. Wording is descriptive, never a score of the child.
+- **Data & backup** (`components/parents/DataManager.tsx`, `services/backup.ts`): one-file JSON backup of settings,
+  spoken names, progress, activity log, photos, recordings and artwork; restore (validated, replaces local data);
+  recordings list with play/delete; saved artwork gallery; storage used; reset.
+- `node scripts/shoot-parents.mjs [tab] out.png [w] [h]` seeds sample data and screenshots the dashboard.
 
 ## Tools
 - `node scripts/shoot.mjs "<path>" out.png [w] [h]` — screenshot the dev server (installed Chrome).
