@@ -39,6 +39,8 @@ export default defineConfig({
     { name: "interactions-mouse", testMatch: /interactions\.spec\.ts/, use: { ...CHROME, viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" as const } },
     { name: "interactions-touch", testMatch: /interactions\.spec\.ts/, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
     { name: "interactions-firefox", timeout: 120_000, testMatch: /interactions\.spec\.ts/, use: { ...devices["Desktop Firefox"], viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" as const } },
+    { name: "phase2", testMatch: /phase2\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const } },
+    { name: "phase2-touch", testMatch: /phase2\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
     { name: "content", testMatch: /content\.spec\.ts/, use: { ...CHROME } },
   ],
 });

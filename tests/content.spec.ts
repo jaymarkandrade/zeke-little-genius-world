@@ -8,6 +8,11 @@ import { COUNTABLES } from "../src/data/numbers";
 import { CATEGORIES } from "../src/data/categories";
 import { FAMILY } from "../src/data/family";
 import { UPPER, LOWER, DIGITS, SHAPE_GLYPHS } from "../src/engine/glyphs";
+import { ANIMALS } from "../src/data/animals";
+import { FOODS } from "../src/data/food";
+import { VEHICLES, PLACES, GROUPS } from "../src/data/vehicles";
+import { BODY_PARTS, SENSES, SENSE_EXAMPLES, TEXTURES, TASTES } from "../src/data/body";
+import { OBJECTS, NATURE, WEATHER, PLANT_PARTS, INSTRUMENTS } from "../src/data/world";
 
 const files = (dir: string, exts: string[]): string[] =>
   readdirSync(dir).flatMap((f) => {
@@ -40,7 +45,21 @@ test("every alphabet/colour/count/category illustration exists", async () => {
     ...SHAPES.flatMap((s) => s.things.map((t) => t.art)),
     ...COUNTABLES.map((c) => c.art),
     ...CATEGORIES.flatMap((c) => [c.art, ...c.activities.map((a) => a.art)]),
+    ...ANIMALS.flatMap((a) => [a.art, ...(a.baby ? [a.baby.art] : [])]),
+    ...FOODS.map((f) => f.art),
+    ...VEHICLES.map((v) => v.art),
+    ...PLACES.map((p) => p.art),
+    ...GROUPS.map((g) => g.art),
+    ...BODY_PARTS.flatMap((p) => (p.art ? [p.art] : [])),
+    ...SENSES.map((s) => s.art),
+    ...SENSE_EXAMPLES.map((e) => e.art),
+    ...TEXTURES.flatMap((t) => t.items),
+    ...TASTES.flatMap((t) => t.items),
+    ...[...OBJECTS, ...NATURE, ...WEATHER, ...PLANT_PARTS, ...INSTRUMENTS].map((x) => x.art),
   ];
+  // illustration names must be unique across files
+  const all = [...art.matchAll(/^export const (w+)s*=/gm)].map((m) => m[1]);
+  expect(all.filter((x, i) => all.indexOf(x) !== i)).toEqual([]);
   expect(needed.filter((id) => !ids.has(id))).toEqual([]);
 });
 
@@ -66,4 +85,15 @@ test("no external network calls in the built app", () => {
   const srcs = [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map((m) => m[1]);
   expect(srcs).toEqual([]);
   expect(urls.filter((u) => !allowed.test(u)).filter((u) => /fonts\.|analytics|gtag|doubleclick|facebook|sentry/.test(u))).toEqual([]);
+});
+
+test("required Phase 2 content is complete", () => {
+  const names = (l: { name: string }[]) => l.map((x) => x.name);
+  for (const a of ["Dog", "Cat", "Cow", "Lion", "Elephant", "Monkey", "Duck", "Chicken", "Sheep", "Horse", "Pig", "Tiger", "Bear", "Giraffe", "Zebra", "Rabbit", "Frog", "Bird", "Dolphin"]) expect(names(ANIMALS)).toContain(a);
+  for (const f of ["Apple", "Banana", "Orange", "Mango", "Watermelon", "Grapes", "Strawberry", "Pineapple", "Papaya", "Avocado", "Coconut", "Guava", "Melon", "Lemon", "Carrot", "Broccoli", "Tomato", "Potato", "Cucumber", "Corn", "Pumpkin", "Lettuce", "Cabbage", "Eggplant", "Onion", "Garlic"]) expect(names(FOODS)).toContain(f);
+  const vids = VEHICLES.map((v) => v.id);
+  for (const v of ["car","sedan","suv","van","taxi","jeepney","tricycle","motorcycle","bicycle","scooter","bus","schoolBus","pickupTruck","deliveryTruck","cargoTruck","dumpTruck","cementMixer","garbageTruck","towTruck","tractor","forklift","excavator","bulldozer","roadRoller","crane","backhoe","concretePump","policeCar","ambulance","fireTruck","rescueVehicle","patrolMotorcycle","racingCar","goKart","monsterTruck","snowplow","golfCart","electricCar","airplane","passengerPlane","cargoPlane","helicopter","hotAirBalloon","glider","seaplane","fighterJet","privateJet","spaceShuttle","rocket","boat","sailboat","speedboat","fishingBoat","ship","cruiseShip","cargoShip","ferry","submarine","yacht","canoe","kayak","jetSki","bangka","train","passengerTrain","freightTrain","bulletTrain","subway","tram","monorail","steamLocomotive","modernJeepney","pedicab","uvExpress","passengerBus"]) expect(vids, v).toContain(v);
+  const parts = BODY_PARTS.map((p) => p.name);
+  for (const p of ["head","hair","forehead","eyes","eyebrows","eyelashes","ears","nose","nostrils","cheeks","mouth","lips","teeth","tongue","chin","neck","shoulders","chest","tummy","belly button","waist","arms","elbows","wrists","hands","fingers","thumbs","hips","legs","thighs","knees","shins","ankles","feet","heels","toes","brain","heart","lungs","stomach","bones","muscles"]) expect(parts, p).toContain(p);
+  expect(SENSES.map((s) => s.organ)).toEqual(["eyes", "ears", "nose", "tongue", "hands"]);
 });

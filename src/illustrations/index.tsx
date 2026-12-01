@@ -1,10 +1,31 @@
 "use client";
 import * as animals from "./animals";
 import * as objects from "./objects";
+import * as animals2 from "./animals2";
+import * as food from "./food";
+import * as vehiclesLand from "./vehiclesLand";
+import * as vehiclesMore from "./vehiclesMore";
+import * as things from "./things";
+import * as body from "./body";
 import type { ArtComponent } from "./kit";
 
+const pick = (m: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(m).filter(([, v]) => typeof v === "function")) as Record<string, ArtComponent>;
+
+/** Illustration ids grouped by source file (used by the review gallery). */
+export const ART_GROUPS: Record<string, Record<string, ArtComponent>> = {
+  animals: pick(animals),
+  objects: pick(objects),
+  animals2: pick(animals2),
+  food: pick(food),
+  vehiclesLand: pick(vehiclesLand),
+  vehiclesMore: pick(vehiclesMore),
+  things: pick(things),
+  body: pick(body),
+};
+
 /** Every illustration by id. Content data refers to art by these ids. */
-export const ART: Record<string, ArtComponent> = { ...animals, ...objects };
+export const ART: Record<string, ArtComponent> = Object.assign({}, ...Object.values(ART_GROUPS));
 
 export function Art({ id, color, className, title }: { id: string; color?: string; className?: string; title?: string }) {
   const C = ART[id];

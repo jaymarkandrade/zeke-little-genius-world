@@ -1,0 +1,515 @@
+[
+ {
+  "group": "animals",
+  "id": "dog",
+  "title": "Barking of a dog 2.ogg",
+  "author": "Amada44",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog_2.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "cat",
+  "title": "Meow of a pleading cat.oga",
+  "author": "Heismark",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga"
+ },
+ {
+  "group": "animals",
+  "id": "cow",
+  "title": "Single Cow Moo.ogg",
+  "author": "MichaeltheFox8621",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "lion",
+  "title": "Lion raring-sound1TamilNadu178.ogg",
+  "author": "தஉழவன்",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "elephant",
+  "title": "Elephant voice - trumpeting.ogg",
+  "author": "தகவலுழவன்",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "monkey",
+  "title": "Lar Gibbon hoots.ogg",
+  "author": "FunkMonk",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lar_Gibbon_hoots.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "duck",
+  "title": "Anas platyrhynchos - Mallard - XC62258.ogg",
+  "author": "Jonathon Jongsma",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "chicken",
+  "title": "Hen announcing shes lain an egg.ogg",
+  "author": "alys",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "rooster",
+  "title": "Rooster crowing.ogg",
+  "author": "Filo gèn'",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "sheep",
+  "title": "Sheep bleating.ogg",
+  "author": "earthcalling",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "goat",
+  "title": "Herd of goats bleating.ogg",
+  "author": "stephan",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "horse",
+  "title": "Wiehern.ogg",
+  "author": "Hü.",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "pig",
+  "title": "Pig grunt - Erdie.ogg",
+  "author": "erdie",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pig_grunt_-_Erdie.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "tiger",
+  "title": "439280 schots angry-tiger.wav",
+  "author": "schots",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav"
+ },
+ {
+  "group": "animals",
+  "id": "bear",
+  "title": "Bear growl.ogg",
+  "author": "Shizhao",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bear_growl.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "frog",
+  "title": "Single Frog Croak.oga",
+  "author": "MichaeltheFox8621",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga"
+ },
+ {
+  "group": "animals",
+  "id": "bird",
+  "title": "Yellowstone sound library - Lazuli Bunting - 001.mp3",
+  "author": "NPS & MSU Acoustic Atlas/Jennifer Jerrett",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Lazuli_Bunting_-_001.mp3"
+ },
+ {
+  "group": "animals",
+  "id": "owl",
+  "title": "Strix aluco male.oga",
+  "author": "Vianney Bajart",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga"
+ },
+ {
+  "group": "animals",
+  "id": "dolphin",
+  "title": "161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+  "author": "Felix Blume (freesound.org user felix.blume)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav"
+ },
+ {
+  "group": "animals",
+  "id": "whale",
+  "title": "Humpback whale moo.ogg",
+  "author": "U.S. National Park Service (Glacier Bay NP)",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Humpback_whale_moo.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "bee",
+  "title": "Bee Buzzing Sound - Animal Sounds.opus",
+  "author": "Free Sounds Library User Spanac",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bee_Buzzing_Sound_-_Animal_Sounds.opus"
+ },
+ {
+  "group": "animals",
+  "id": "turkey",
+  "title": "Meleagris gallopavo - Wild Turkey XC134155.ogg",
+  "author": "Jonathon Jongsma",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_-_Wild_Turkey_XC134155.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "parrot",
+  "title": "Kampfgeschrei Graupapagei.ogg",
+  "author": "Oceancetaceen Alice Chodura",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kampfgeschrei_Graupapagei.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "eagle",
+  "title": "Bald Eagle Yellowstone National Park.ogg",
+  "author": "National Park Service",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Yellowstone_National_Park.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "snake",
+  "title": "Rattlesnake.ogg",
+  "author": "U.S. Fish and Wildlife Service (PD-USGov-FWS)",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rattlesnake.ogg"
+ },
+ {
+  "group": "animals",
+  "id": "mouse",
+  "title": "Mouse voice.flac",
+  "author": "Yosef Ben Melamed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mouse_voice.flac"
+ },
+ {
+  "group": "animals",
+  "id": "crow",
+  "title": "Corvus corone - Carrion Crow XC507917.mp3",
+  "author": "Marie-Lan Taÿ Pamart",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corvus_corone_-_Carrion_Crow_XC507917.mp3"
+ },
+ {
+  "group": "vehicles",
+  "id": "car",
+  "title": "Aston Martin DB9 - engine and exhaust sound (YouTube ARn8MZJGGow).opus",
+  "author": "A Common Thread (YouTube)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DB9_-_engine_and_exhaust_sound_(YouTube_ARn8MZJGGow"
+ },
+ {
+  "group": "vehicles",
+  "id": "carHorn",
+  "title": "Car Horn.wav",
+  "author": "15HPanska_Ruttner_Jan",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Car_Horn.wav"
+ },
+ {
+  "group": "vehicles",
+  "id": "motorcycle",
+  "title": "Motorbike 4.ogg",
+  "author": "ezwa",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Motorbike_4.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "bus",
+  "title": "WWS CityBusMANSG220horn.ogg",
+  "author": "Work With Sounds / Technical Museum of Slovenia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WWS_CityBusMANSG220horn.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "truck",
+  "title": "Detroit62.ogg",
+  "author": "Sixthstar (talk)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Detroit62.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "train",
+  "title": "Leslie S-3L.ogg",
+  "author": "HarveyHenkelmann",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "steamTrain",
+  "title": "Parovoz sound.ogg",
+  "author": "Alex Alex Lep",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Parovoz_sound.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "airplane",
+  "title": "Jet airliner overhead.ogg",
+  "author": "Jud McCranie",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jet_airliner_overhead.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "helicopter",
+  "title": "Helicopter over a lake.ogg",
+  "author": "ezwa",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Helicopter_over_a_lake.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "boat",
+  "title": "WWS MSThti.ogg",
+  "author": "Work With Sounds / Werstas",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WWS_MSThti.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "shipHorn",
+  "title": "WWS ShipSodekshipssiren.ogg",
+  "author": "Work With Sounds / Museum of Municipal Engineering",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WWS_ShipSodekshipssiren.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "siren",
+  "title": "WWS Fireenginesiren.ogg",
+  "author": "Work With Sounds / Konrad Gutkowski",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WWS_Fireenginesiren.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "policeSiren",
+  "title": "Whelen.ogg",
+  "author": "Heggyhomolit",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Whelen.ogg"
+ },
+ {
+  "group": "vehicles",
+  "id": "ambulanceSiren",
+  "title": "AmbulanceSound1.wav",
+  "author": "Demircimehmed",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:AmbulanceSound1.wav"
+ },
+ {
+  "group": "vehicles",
+  "id": "bicycleBell",
+  "title": "Bicycle-bell-1.wav",
+  "author": "Soundscape_Leuphana",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-1.wav"
+ },
+ {
+  "group": "vehicles",
+  "id": "tractor",
+  "title": "WWS JohnDeereTractor.ogg",
+  "author": "Work With Sounds / Werstas",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WWS_JohnDeereTractor.ogg"
+ },
+ {
+  "group": "nature",
+  "id": "rain",
+  "title": "Heavy Rain in Summer.ogg",
+  "author": "Fiver, der Hellseher",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Heavy_Rain_in_Summer.ogg"
+ },
+ {
+  "group": "nature",
+  "id": "thunder",
+  "title": "Very close thunder cracks.flac",
+  "author": "Delorean76",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Very_close_thunder_cracks.flac"
+ },
+ {
+  "group": "nature",
+  "id": "wind",
+  "title": "Howling wind.ogg",
+  "author": "Tvabutzku1234",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg"
+ },
+ {
+  "group": "nature",
+  "id": "waves",
+  "title": "On a pebble beach.ogg",
+  "author": "earthcalling",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg"
+ },
+ {
+  "group": "nature",
+  "id": "stream",
+  "title": "Hemlock stream.ogg",
+  "author": "Dirtslayer",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg"
+ },
+ {
+  "group": "nature",
+  "id": "birdsong",
+  "title": "Turdus merula 2.ogg",
+  "author": "Oona Räisänen (Mysid)",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Turdus_merula_2.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "bell",
+  "title": "Klang der Glocke des Schlosses Winsen.ogg",
+  "author": "Andree Werder",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Klang_der_Glocke_des_Schlosses_Winsen.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "clap",
+  "title": "OneHandClapping.ogg",
+  "author": "Cyp at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:OneHandClapping.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "drum",
+  "title": "Bass drum.ogg",
+  "author": "Clngre (Wikimedia Commons user)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Bass_drum.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "guitar",
+  "title": "G chord.ogg",
+  "author": "Silcon",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:G_chord.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "piano",
+  "title": "68448 pinkyfinger Piano G.ogg",
+  "author": "pinkyfinger",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:68448_pinkyfinger_Piano_G.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "trumpet",
+  "title": "03. F4-trumpet.ogg",
+  "author": "ПростоУчастник",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:03._F4-trumpet.ogg"
+ },
+ {
+  "group": "sfx",
+  "id": "maraca",
+  "title": "Isira.wav",
+  "author": "Irama19484053",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Isira.wav"
+ },
+ {
+  "group": "sfx",
+  "id": "tambourine",
+  "title": "Tambourine.ogg",
+  "author": "Freddythehat at English Wikipedia",
+  "license": "Public domain",
+  "licenseUrl": "https://en.wikipedia.org/wiki/Public_domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tambourine.ogg"
+ }
+]

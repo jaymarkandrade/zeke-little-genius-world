@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { CATEGORIES } from "@/data/categories";
 import { FAMILY } from "@/data/family";
 import { DEFAULT_SETTINGS, resetSettings, updateSettings, useSettings } from "@/services/settings";
@@ -120,6 +121,13 @@ export default function Parents() {
             ))}
           </div>
         </fieldset>
+      </Card>
+
+      <Card title="About">
+        <p className="text-ink-soft">Illustrations, music and Leo are original. Real animal and vehicle sounds come from Wikimedia Commons.</p>
+        <Link href="/parents/credits/" className="self-start rounded-xl bg-cream px-4 py-3 font-bold shadow-pop-sm">
+          Sound credits
+        </Link>
       </Card>
 
       <Card title="Reset">

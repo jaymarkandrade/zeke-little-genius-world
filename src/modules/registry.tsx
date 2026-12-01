@@ -4,13 +4,30 @@ import { ALPHABET_ACTIVITIES } from "./alphabet";
 import { NUMBER_ACTIVITIES } from "./numbers";
 import { COLOR_ACTIVITIES } from "./colors";
 import { SHAPE_ACTIVITIES } from "./shapes";
+import { ANIMAL_ACTIVITIES } from "./animals";
+import { BODY_ACTIVITIES } from "./body";
+import { SENSE_ACTIVITIES } from "./senses";
+import { FRUIT_ACTIVITIES, FOOD_ACTIVITIES } from "./food";
+import { VEHICLE_ACTIVITIES, PH_ACTIVITIES } from "./vehicles";
+import { OBJECT_ACTIVITIES, NATURE_ACTIVITIES, MUSIC_ACTIVITIES } from "./world";
 import { Leo } from "@/components/mascot/Leo";
+import { warmSounds } from "@/services/audio/sounds";
 
-const REGISTRY: Record<string, Record<string, ComponentType>> = {
+export const REGISTRY: Record<string, Record<string, ComponentType>> = {
   alphabet: ALPHABET_ACTIVITIES,
   numbers: NUMBER_ACTIVITIES,
   colors: COLOR_ACTIVITIES,
   shapes: SHAPE_ACTIVITIES,
+  animals: ANIMAL_ACTIVITIES,
+  body: BODY_ACTIVITIES,
+  senses: SENSE_ACTIVITIES,
+  fruits: FRUIT_ACTIVITIES,
+  food: FOOD_ACTIVITIES,
+  vehicles: VEHICLE_ACTIVITIES,
+  "ph-transport": PH_ACTIVITIES,
+  objects: OBJECT_ACTIVITIES,
+  nature: NATURE_ACTIVITIES,
+  music: MUSIC_ACTIVITIES,
 };
 
 /**
@@ -19,7 +36,10 @@ const REGISTRY: Record<string, Record<string, ComponentType>> = {
  */
 export function ActivityRouter({ category, activity }: { category: string; activity: string }) {
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    warmSounds();
+  }, []);
   const C = REGISTRY[category]?.[activity];
   if (!mounted)
     return (
