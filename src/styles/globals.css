@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Zeke's Little Genius World — design tokens
+   Every colour, radius, shadow and font used by the UI lives here so the
+   look stays consistent across all modules.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Fredoka Variable", "Fredoka", ui-rounded, "Segoe UI Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-letter: "Andika", "Fredoka Variable", ui-rounded, system-ui, sans-serif;
+
+  --color-ink: #3a2e4f;
+  --color-ink-soft: #6b5d80;
+  --color-cream: #fff8ec;
+  --color-paper: #ffffff;
+
+  --color-sun: #ffb627;
+  --color-sun-soft: #ffe7a8;
+  --color-coral: #ff6b6b;
+  --color-coral-soft: #ffd0d0;
+  --color-sky: #3fb8f5;
+  --color-sky-soft: #cdeeff;
+  --color-mint: #2fc99a;
+  --color-mint-soft: #c9f5e6;
+  --color-grape: #9468f5;
+  --color-grape-soft: #e4d9ff;
+  --color-bubble: #ff7eb6;
+  --color-bubble-soft: #ffd9ea;
+  --color-leaf: #7ccf3f;
+  --color-leaf-soft: #e1f6cf;
+
+  --radius-card: 1.75rem;
+  --radius-blob: 2.5rem;
+
+  --shadow-pop: 0 6px 0 0 rgb(58 46 79 / 0.18), 0 14px 28px -10px rgb(58 46 79 / 0.25);
+  --shadow-pop-sm: 0 4px 0 0 rgb(58 46 79 / 0.16), 0 8px 16px -8px rgb(58 46 79 / 0.22);
+  --shadow-press: 0 1px 0 0 rgb(58 46 79 / 0.2);
+  --shadow-glow: 0 0 0 6px rgb(255 182 39 / 0.45);
+
+  --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.6s ease-in-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  --breakpoint-xs: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+}
+
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-8deg) } 75% { transform: rotate(8deg) } }
+@keyframes float { 0%, 100% { transform: translate(0, 0) } 50% { transform: translate(10px, -14px) } }
+@keyframes twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85) } 50% { opacity: 1; transform: scale(1.1) } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.6) } to { opacity: 1; transform: scale(1) } }
+@keyframes drift { from { transform: translateX(-20vw) } to { transform: translateX(120vw) } }
+@keyframes rise { from { transform: translateY(0) } to { transform: translateY(-130vh) } }
+@keyframes dash-march { to { stroke-dashoffset: -40 } }
+@keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.9 } 100% { transform: scale(2.2); opacity: 0 } }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-cream);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #fff1c9 0%, transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, #dff3ff 0%, transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, #e9fbe9 0%, transparent 60%),
+    var(--color-cream);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  /* no double-tap zoom, no grey tap flash, no long-press callouts */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Inputs in the parent area must stay selectable */
+input, textarea, select, .selectable { user-select: text; -webkit-user-select: text; }
+
+img, svg { -webkit-user-drag: none; }
+
+/* Clear, chunky focus ring for keyboard users */
+:focus-visible {
+  outline: 4px solid var(--color-grape);
+  outline-offset: 3px;
+  border-radius: 1rem;
+}
+
+/* Play surfaces: dragging/tracing must never scroll the page */
+.play-surface { touch-action: none; }
+
+.font-letter { font-family: var(--font-letter); }
+
+/* Respect reduced motion (OS setting or parent "calm mode") */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html.calm *, html.calm *::before, html.calm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }

@@ -1,0 +1,76 @@
+import { expect, type Page } from "@playwright/test";
+import { CATEGORIES } from "../src/data/categories";
+
+export const READY = CATEGORIES.filter((c) => c.ready);
+export const ALL_ROUTES = [
+  "/",
+  "/today/",
+  "/rewards/",
+  "/parents/",
+  ...READY.map((c) => `/learn/${c.id}/`),
+  ...READY.flatMap((c) => c.activities.map((a) => `/learn/${c.id}/${a.id}/`)),
+];
+
+/** Collect console errors, page errors and failed requests for a page. */
+export function watch(page: Page) {
+  const problems: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") problems.push(`console: ${m.text().slice(0, 300)}`);
+  });
+  page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+  page.on("requestfailed", (r) => {
+    const u = r.url();
+    // Prefetches cancelled by navigation / page close are normal.
+    if (r.failure()?.errorText === "net::ERR_ABORTED" || r.failure()?.errorText === "NS_BINDING_ABORTED") return;
+    if (!u.includes("favicon")) problems.push(`requestfailed: ${u} ${r.failure()?.errorText}`);
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400 && !r.url().includes("favicon")) problems.push(`http ${r.status()}: ${r.url()}`);
+  });
+  return problems;
+}
+
+/** Open a page and tap through the "Tap to start" gate (unlocks audio). */
+export async function open(page: Page, path: string) {
+  await page.addInitScript(() => {
+    // Silence real speech in tests but keep timing realistic & fast.
+    // @ts-expect-error test hook
+    window.__TEST__ = true;
+    const fake = {
+      speak: (u: SpeechSynthesisUtterance) => setTimeout(() => u.onend?.(new Event("end") as SpeechSynthesisEvent), 30),
+      cancel: () => {},
+      getVoices: () => [],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: fake, configurable: true });
+    if (!("SpeechSynthesisUtterance" in window)) {
+      // @ts-expect-error minimal stand-in for browsers without Web Speech (headless Firefox)
+      window.SpeechSynthesisUtterance = class {
+        text: string;
+        onend: ((e: Event) => void) | null = null;
+        onerror: ((e: Event) => void) | null = null;
+        constructor(t: string) {
+          this.text = t;
+        }
+      };
+    }
+  });
+  await page.goto(path);
+  await tapStart(page);
+}
+
+export async function noHorizontalOverflow(page: Page) {
+  const { sw, w } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth }));
+  expect(sw, `page is ${sw}px wide in a ${w}px viewport`).toBeLessThanOrEqual(w);
+}
+
+/** The start gate renders only after hydration (it is client-only), so a visible gate is interactive. */
+export async function tapStart(page: Page) {
+  const gate = page.locator("[data-testid=start-gate][data-ready=yes]");
+  await gate.waitFor({ state: "visible", timeout: 20_000 });
+  await expect(async () => {
+    if (await gate.isVisible()) await gate.click({ timeout: 2000 });
+    await expect(gate).toBeHidden({ timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
+}
