@@ -20,6 +20,7 @@ export interface QuizRound<T extends string | number = string> {
   /** Show a big "hear it" button (for listening games). */
   listen?: boolean;
   cols?: number;
+  tileClass?: string;
   onCorrect?: () => void;
 }
 
@@ -55,6 +56,7 @@ export function QuizGame<T extends string | number>({
           choices={r.choices}
           answer={r.answer}
           cols={r.cols}
+          tileClass={r.tileClass}
           hint={g.showHint}
           disabled={g.locked}
           onCorrect={(at) => {

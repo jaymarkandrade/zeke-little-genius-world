@@ -7,6 +7,7 @@ import * as vehiclesLand from "./vehiclesLand";
 import * as vehiclesMore from "./vehiclesMore";
 import * as things from "./things";
 import * as body from "./body";
+import * as family from "./family";
 import type { ArtComponent } from "./kit";
 
 const pick = (m: Record<string, unknown>) =>
@@ -22,6 +23,7 @@ export const ART_GROUPS: Record<string, Record<string, ArtComponent>> = {
   vehiclesMore: pick(vehiclesMore),
   things: pick(things),
   body: pick(body),
+  family: pick(family),
 };
 
 /** Every illustration by id. Content data refers to art by these ids. */

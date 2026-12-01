@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
-import { open, watch, tapStart } from "./helpers";
+import { open, watch, tapStart, READY } from "./helpers";
 
 /** Drag with real pointer events (mouse, or touch-emulated pointer in touch projects). */
 async function drag(page: Page, from: Locator, to: Locator) {
@@ -33,7 +33,7 @@ test("homepage: play button, categories, star counter", async ({ page }) => {
   const problems = watch(page);
   await open(page, "/");
   await expect(page.getByRole("heading", { name: /Hello, Zeke!/ })).toBeVisible();
-  await expect(page.locator("[data-category]")).toHaveCount(14);
+  await expect(page.locator("[data-category]")).toHaveCount(READY.length);
   await expect(page.getByRole("button", { name: /coming soon/i }).first()).toBeVisible();
   await page.getByTestId("play-button").click();
   await page.waitForURL(/\/learn\//);

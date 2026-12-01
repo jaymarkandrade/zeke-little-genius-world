@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { FamilySettings } from "@/components/family/FamilySettings";
 import { CATEGORIES } from "@/data/categories";
 import { FAMILY } from "@/data/family";
 import { DEFAULT_SETTINGS, resetSettings, updateSettings, useSettings } from "@/services/settings";
@@ -123,6 +124,10 @@ export default function Parents() {
         </fieldset>
       </Card>
 
+      <Card title="Family, names & voice">
+        <FamilySettings />
+      </Card>
+
       <Card title="About">
         <p className="text-ink-soft">Illustrations, music and Leo are original. Real animal and vehicle sounds come from Wikimedia Commons.</p>
         <Link href="/parents/credits/" className="self-start rounded-xl bg-cream px-4 py-3 font-bold shadow-pop-sm">
@@ -163,9 +168,9 @@ function Stat({ label, value }: { label: string; value: number }) {
 }
 function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boolean) => void }) {
   return (
-    <label className="flex min-h-11 items-center justify-between gap-3">
+    <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl px-1 hover:bg-cream">
       <span className="font-semibold">{label}</span>
-      <input type="checkbox" role="switch" className="h-6 w-6" checked={on} onChange={(e) => set(e.target.checked)} />
+      <input type="checkbox" role="switch" className="h-7 w-7 shrink-0 accent-grape" checked={on} onChange={(e) => set(e.target.checked)} />
     </label>
   );
 }
