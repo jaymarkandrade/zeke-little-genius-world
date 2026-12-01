@@ -1,7 +1,7 @@
 # HANDOFF — read this first
 
-Status as of 2026-12-01: **Phases 1–3 built** (Foundation, Discovery, Zeke personalization). See `PLAN.md` for all phases.
-Next: Phase 4 (Super Brain Adventure: memory, puzzles, matching, patterns, shadow matching, what's missing…).
+Status as of 2026-12-01: **Phases 1–4 built** (Foundation, Discovery, Zeke personalization, Super Brain Adventure). All 20 categories are live.
+Next: Phase 5 (full parent dashboard: activity history, time spent, most-used, needs-practice, backup/restore, recordings list).
 
 ## How to run
 `npm run dev` → http://localhost:3000. `npm run build` → static `out/` (~106 pages). Tests: `npx playwright test --workers=2`
@@ -56,6 +56,18 @@ Next: Phase 4 (Super Brain Adventure: memory, puzzles, matching, patterns, shado
   (resized, stored in IndexedDB via `services/family.ts`), adjust how names are *spoken* (`services/names.ts`; written
   names come only from `data/family.ts`), and record your own voice for names and key lines
   (`components/family/Recorder.tsx` → `services/audio/recordings.ts`, used automatically before the computer voice).
+
+### Phase 4 — Super Brain Adventure (`src/modules/brain/`)
+- **Memory Games** (5): animal / vehicle / fruit / shape-and-colour memory (2 → 8 pairs, adaptive), What's Missing?
+  (show 3–5 things, "close your eyes", one disappears).
+- **Puzzles** (6): picture puzzle (`Puzzle.tsx`: any illustration cut into 2 → 3 → 4 → 6 → 9 pieces; drag or tap-to-place;
+  pieces only snap to their own spot), shadow match, find the different one (object / colour / shape / "doesn't
+  belong"), big or small, more or less, follow the instructions ("Tap the big red ball").
+- **Matching Games** (5): match the same, what goes together, colour match, shape match, sorting baskets (by kind,
+  colour or shape).
+- **Patterns** (6): colour, shape, picture patterns (AB → AAB/ABB → ABC as he improves), sound patterns, small–bigger–
+  biggest, pattern master (mixed).
+- No game claims to measure intelligence; wording is play-only.
 
 ## Tools
 - `node scripts/shoot.mjs "<path>" out.png [w] [h]` — screenshot the dev server (installed Chrome).

@@ -43,6 +43,8 @@ export default defineConfig({
     { name: "phase2-touch", testMatch: /phase2\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
     { name: "phase3", testMatch: /phase3\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const } },
     { name: "phase3-touch", testMatch: /phase3\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
+    { name: "phase4", testMatch: /phase4\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const } },
+    { name: "phase4-touch", testMatch: /phase4\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
     { name: "content", testMatch: /content\.spec\.ts/, use: { ...CHROME } },
   ],
 });

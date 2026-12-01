@@ -204,10 +204,48 @@ export const CATEGORIES: Category[] = [
       { id: "album", title: "My Family Album", intro: "Let's look at your family album!", art: "book" },
     ],
   },
-  { id: "memory", title: "Memory Games", short: "Memory", art: "kite", bg: "#e4d9ff", accent: "#7444e0", intro: "Let's play a memory game!", ready: false, activities: [] },
-  { id: "puzzles", title: "Puzzles", short: "Puzzles", art: "chocolate", bg: "#ffe7a8", accent: "#d98a00", intro: "Let's solve a puzzle!", ready: false, activities: [] },
-  { id: "matching", title: "Matching Games", short: "Match", art: "rabbit", bg: "#c9f5e6", accent: "#13a87a", intro: "Let's match things!", ready: false, activities: [] },
-  { id: "patterns", title: "Patterns", short: "Patterns", art: "xylophone", bg: "#d6f0ff", accent: "#1d8fd0", intro: "What comes next?", ready: false, activities: [] },
+  {
+    id: "memory", title: "Memory Games", short: "Memory", art: "kite", bg: "#e4d9ff", accent: "#7444e0", intro: "Let's play a memory game!", ready: true,
+    activities: [
+      { id: "animals", title: "Animal Memory", intro: "Find the matching animals!", art: "cat" },
+      { id: "vehicles", title: "Vehicle Memory", intro: "Find the matching vehicles!", art: "bus" },
+      { id: "fruits", title: "Fruit Memory", intro: "Find the matching fruits!", art: "strawberry" },
+      { id: "shapes", title: "Shape & Color Memory", intro: "Find the matching shapes and colors!", art: "star" },
+      { id: "missing", title: "What's Missing?", intro: "Look carefully! What's missing?", art: "eyeIcon" },
+    ],
+  },
+  {
+    id: "puzzles", title: "Puzzles", short: "Puzzles", art: "chocolate", bg: "#ffe7a8", accent: "#d98a00", intro: "Let's solve a puzzle!", ready: true,
+    activities: [
+      { id: "picture", title: "Picture Puzzle", intro: "Let's make a puzzle!", art: "chocolate" },
+      { id: "shadow", title: "Shadow Match", intro: "Match each picture to its shadow!", art: "elephantGray" },
+      { id: "different", title: "Find the Different One", intro: "Which one is different?", art: "ladybug" },
+      { id: "size", title: "Big or Small?", intro: "Find the big one and the small one!", art: "elephant" },
+      { id: "more", title: "More or Less?", intro: "Which side has more?", art: "apple" },
+      { id: "follow", title: "Follow the Instructions", intro: "Listen and tap!", art: "earIcon" },
+    ],
+  },
+  {
+    id: "matching", title: "Matching Games", short: "Match", art: "rabbit", bg: "#c9f5e6", accent: "#13a87a", intro: "Let's match things!", ready: true,
+    activities: [
+      { id: "same", title: "Match the Same", intro: "Find the one that is the same!", art: "rabbit" },
+      { id: "together", title: "What Goes Together?", intro: "What goes together?", art: "monkey" },
+      { id: "color", title: "Color Match", intro: "Match the fruit to its color!", art: "banana" },
+      { id: "shape", title: "Shape Match", intro: "Match the thing to its shape!", art: "ball" },
+      { id: "sort", title: "Sorting Baskets", intro: "Put each thing in the right basket!", art: "apple" },
+    ],
+  },
+  {
+    id: "patterns", title: "Patterns", short: "Patterns", art: "xylophone", bg: "#d6f0ff", accent: "#1d8fd0", intro: "What comes next?", ready: true,
+    activities: [
+      { id: "colors", title: "Color Patterns", intro: "What color comes next?", art: "balloon" },
+      { id: "shapes", title: "Shape Patterns", intro: "What shape comes next?", art: "star" },
+      { id: "pictures", title: "Picture Patterns", intro: "What picture comes next?", art: "cat" },
+      { id: "sound", title: "Sound Patterns", intro: "Listen! What comes next?", art: "dog" },
+      { id: "size", title: "Small, Bigger, Biggest", intro: "Small, bigger, biggest!", art: "teddy" },
+      { id: "mixed", title: "Pattern Master", intro: "Are you a pattern master?", art: "xylophone" },
+    ],
+  },
   {
     id: "objects", title: "Everyday Things", short: "Things", art: "clock", bg: "#ffe0cc", accent: "#e0703a", intro: "Let's find things at home!", ready: true,
     activities: [

@@ -22,7 +22,7 @@ export function MemoryGame({ activityKey, title, pool, back = "★" }: { activit
   const SIZES = [2, 3, 4, 6, 8];
   const [level, setLvl] = useState(() => Math.min(getLevel(activityKey), SIZES.length - 1));
   const [round, setRound] = useState(0);
-  const pairs = SIZES[level];
+  const pairs = Math.min(SIZES[level], pool.length);
   const deck = useMemo(() => {
     const chosen = shuffle(pool).slice(0, pairs);
     return shuffle(chosen.flatMap((it) => [0, 1].map((k) => ({ key: `${it.id}-${k}`, item: it }))));

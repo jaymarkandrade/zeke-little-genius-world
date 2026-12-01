@@ -34,7 +34,6 @@ test("homepage: play button, categories, star counter", async ({ page }) => {
   await open(page, "/");
   await expect(page.getByRole("heading", { name: /Hello, Zeke!/ })).toBeVisible();
   await expect(page.locator("[data-category]")).toHaveCount(READY.length);
-  await expect(page.getByRole("button", { name: /coming soon/i }).first()).toBeVisible();
   await page.getByTestId("play-button").click();
   await page.waitForURL(/\/learn\//);
   expect(problems).toEqual([]);

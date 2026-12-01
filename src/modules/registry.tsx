@@ -12,6 +12,7 @@ import { VEHICLE_ACTIVITIES, PH_ACTIVITIES } from "./vehicles";
 import { OBJECT_ACTIVITIES, NATURE_ACTIVITIES, MUSIC_ACTIVITIES } from "./world";
 import { NAME_ACTIVITIES } from "./name";
 import { FAMILY_ACTIVITIES } from "./family";
+import { MEMORY_ACTIVITIES, PUZZLE_ACTIVITIES, MATCHING_ACTIVITIES, PATTERN_ACTIVITIES } from "./brain";
 import { Leo } from "@/components/mascot/Leo";
 import { warmSounds } from "@/services/audio/sounds";
 
@@ -32,6 +33,10 @@ export const REGISTRY: Record<string, Record<string, ComponentType>> = {
   music: MUSIC_ACTIVITIES,
   "my-name": NAME_ACTIVITIES,
   family: FAMILY_ACTIVITIES,
+  memory: MEMORY_ACTIVITIES,
+  puzzles: PUZZLE_ACTIVITIES,
+  matching: MATCHING_ACTIVITIES,
+  patterns: PATTERN_ACTIVITIES,
 };
 
 /**
