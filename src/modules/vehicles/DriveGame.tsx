@@ -210,7 +210,7 @@ export function DriveGame({ only, activityKey = "vehicles/drive" }: { only?: str
               onPointerCancel={stopGo}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && advanceTo(pos + 6)}
               onContextMenu={(e) => e.preventDefault()}
-              className="flex h-16 touch-none items-center gap-2 rounded-[2rem] bg-mint px-8 text-2xl font-bold text-white shadow-pop active:translate-y-1"
+              className="flex h-16 touch-none items-center gap-2 rounded-[2rem] bg-mint-deep px-8 text-2xl font-bold text-white shadow-pop active:translate-y-1"
               data-testid="drive-go"
             >
               Hold to go! <ArrowRight className="h-7 w-7" />

@@ -1,6 +1,6 @@
 # Zeke's Little Genius World — Build Plan
 
-Status: **plan only, nothing built yet** (2026-12-01).
+Status: **all six phases built** (2026-12-01). See `HANDOFF.md` for what was done and `README.md` to run it.
 Root: `C:\Users\P102UNPH1\Downloads\Apps\Zeke` (was empty when inspected).
 Environment found: Node 22.23, npm 10.9, git 2.53, Chrome + Edge, Playwright Chromium + Firefox already installed. npm registry reachable (slow, ~30–60 s per lookup). Latest Next.js = 16.4.
 

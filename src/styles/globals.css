@@ -29,6 +29,13 @@
   --color-leaf: #7ccf3f;
   --color-leaf-soft: #e1f6cf;
 
+  /* Text-safe deep shades: >= 4.5:1 with white text and on cream */
+  --color-mint-deep: #0e7f5e;
+  --color-sky-deep: #1777b8;
+  --color-grape-deep: #6d3fd9;
+  --color-coral-deep: #c43c3c;
+  --color-bubble-deep: #b82a6e;
+
   --radius-card: 1.75rem;
   --radius-blob: 2.5rem;
 

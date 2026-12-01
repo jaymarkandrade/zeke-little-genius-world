@@ -1,7 +1,7 @@
 # HANDOFF — read this first
 
-Status as of 2026-12-01: **Phases 1–5 built** (Foundation, Discovery, Zeke personalization, Super Brain Adventure, Parent experience).
-Next: Phase 6 (PWA install guide, offline-ready indicator + "download everything", performance, accessibility, final polish).
+Status as of 2026-12-01: **All 6 phases built.** The plan in `PLAN.md` is complete. See README for running, deploying and the parent guide.
+Possible next steps: prerecorded voice clips (Piper TTS) so the voice is the same on every device; real-device testing on an iPad/iPhone and an Android tablet; deploy to Vercel.
 
 ## How to run
 `npm run dev` → http://localhost:3000. `npm run build` → static `out/` (~106 pages). Tests: `npx playwright test --workers=2`
@@ -80,6 +80,19 @@ Next: Phase 6 (PWA install guide, offline-ready indicator + "download everything
   spoken names, progress, activity log, photos, recordings and artwork; restore (validated, replaces local data);
   recordings list with play/delete; saved artwork gallery; storage used; reset.
 - `node scripts/shoot-parents.mjs [tab] out.png [w] [h]` seeds sample data and screenshots the dashboard.
+
+### Phase 6 — PWA & polish
+- Games load per category on demand (`modules/registry.tsx` dynamic imports): activity pages ship ~37% less JS.
+- Offline: `services/offline.ts` compares the cache with `/precache.json`; Parents → Data & backup → Offline &
+  install shows real readiness, a "Download everything" button with progress, an Install button (where offered) and
+  Android / iPad / desktop instructions; the home page shows a quiet "works offline" note (`OfflineBadge`).
+  SW fix: Next route payloads (`*.txt?_rsc=…`) are matched ignoring the query, so in-app navigation works offline.
+- Accessibility: axe-core WCAG 2.1 A/AA = 0 violations on 44 pages (`tests/a11y.spec.ts`). Text-safe `*-deep`
+  colour tokens (≥4.5:1) for white text on coloured buttons; coloured name labels became ink text with a coloured
+  underline; ARIA fixes (progress dots, tabs, nested controls, label/visible-text matching).
+- Safari: WebKit (Playwright, in `.browsers/`) runs as iPad and iPhone projects. Fixes it found: IndexedDB in
+  WebKit can't store Blob objects → `idb.ts` stores blobs as bytes; three pages overflowed horizontally on iPhone.
+- Deploy: `vercel.json` and `public/_headers` with a strict CSP (verified by `node scripts/csp-check.mjs`).
 
 ## Tools
 - `node scripts/shoot.mjs "<path>" out.png [w] [h]` — screenshot the dev server (installed Chrome).

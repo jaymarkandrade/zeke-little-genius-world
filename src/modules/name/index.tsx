@@ -86,7 +86,7 @@ function LearnName({ word = "ZEKE", activityKey = `${CAT}/learn`, title = "Learn
             </motion.button>
           ))}
         </div>
-        <button type="button" onClick={() => void all()} className="h-14 rounded-full bg-grape px-6 text-xl font-bold text-white shadow-pop-sm" data-testid="spell-all">
+        <button type="button" onClick={() => void all()} className="h-14 rounded-full bg-grape-deep px-6 text-xl font-bold text-white shadow-pop-sm" data-testid="spell-all">
           Spell it with me!
         </button>
       </div>
@@ -173,7 +173,7 @@ function MissingLetter() {
             <div className="flex gap-2 sm:gap-3">
               {word.split("").map((x, j) => (
                 <div key={j} className={`grid h-20 w-16 place-items-center rounded-2xl shadow-pop-sm sm:h-28 sm:w-24 ${j === k ? "border-4 border-dashed border-grape bg-grape-soft" : "bg-white"}`}>
-                  {j === k ? <span className="text-5xl font-bold text-grape">?</span> : <Big ch={x} i={j} className="text-5xl sm:text-7xl" />}
+                  {j === k ? <span className="text-5xl font-bold text-grape-deep">?</span> : <Big ch={x} i={j} className="text-5xl sm:text-7xl" />}
                 </div>
               ))}
             </div>
@@ -261,9 +261,9 @@ function FullName() {
           ))}
         </div>
         <div className="rounded-2xl bg-sun-soft px-4 py-2 text-xl font-bold">
-          We call you <span className="text-coral">ZEKE</span>!
+          We call you <span className="text-coral-deep">ZEKE</span>!
         </div>
-        <button type="button" onClick={() => void readAll()} className="h-14 rounded-full bg-grape px-6 text-xl font-bold text-white shadow-pop-sm">
+        <button type="button" onClick={() => void readAll()} className="h-14 rounded-full bg-grape-deep px-6 text-xl font-bold text-white shadow-pop-sm">
           Say my whole name
         </button>
       </div>
@@ -278,7 +278,7 @@ function TraceName() {
     <div className="flex flex-col items-center">
       <div className="mb-1 flex gap-2" role="radiogroup" aria-label="Name">
         {(["ZEKE", "AKIO"] as const).map((w) => (
-          <button key={w} type="button" role="radio" aria-checked={word === w} onClick={() => setWord(w)} className={`h-12 rounded-full px-5 font-letter text-2xl font-bold shadow-pop-sm ${word === w ? "bg-grape text-white" : "bg-white"}`}>
+          <button key={w} type="button" role="radio" aria-checked={word === w} onClick={() => setWord(w)} className={`h-12 rounded-full px-5 font-letter text-2xl font-bold shadow-pop-sm ${word === w ? "bg-grape-deep text-white" : "bg-white"}`}>
             {w}
           </button>
         ))}

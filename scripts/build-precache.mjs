@@ -43,7 +43,7 @@ const files = [];
   }
 })(OUT);
 const urls = files
-  .filter((f) => f !== "/sw.js")
+  .filter((f) => f !== "/sw.js" && f !== "/_headers")
   .filter((f) => !/\/__next\.[^/]+\/.+/.test(f)) // nested originals (flat copies are cached instead)
   .map((f) => (f.endsWith("/index.html") ? f.slice(0, -"index.html".length) : f));
 if (!urls.includes("/precache.json")) urls.push("/precache.json");

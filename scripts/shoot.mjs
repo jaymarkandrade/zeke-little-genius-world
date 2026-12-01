@@ -8,7 +8,7 @@ const p = await b.newPage({ viewport: { width: +w, height: +h }, reducedMotion: 
 const errors = [];
 p.on("pageerror", (e) => errors.push(e.message));
 p.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
-await p.goto("http://localhost:3000" + path, { waitUntil: "networkidle" });
+await p.goto("http://localhost:3000" + path, { waitUntil: "load" });
 const gate = p.locator("[data-testid=start-gate][data-ready=yes]");
 for (let i = 0; i < 20 && (await gate.count()) === 0; i++) await p.waitForTimeout(250);
 if (await gate.count()) await gate.click().catch(() => {});

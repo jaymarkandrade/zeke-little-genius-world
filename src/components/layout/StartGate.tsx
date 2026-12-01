@@ -39,14 +39,14 @@ export function StartGate() {
           >
             <Leo mood="wave" size={200} />
             <h1 className="text-4xl font-bold leading-tight text-ink sm:text-6xl">
-              Hello, <span className="text-coral">Zeke!</span>
+              Hello, <span className="text-coral-deep">Zeke!</span>
             </h1>
             <p className="text-xl font-semibold text-ink-soft sm:text-2xl">Welcome to your Little Genius World!</p>
-            <span className="relative mt-2 inline-flex h-24 w-24 items-center justify-center rounded-full bg-mint text-white shadow-pop sm:h-28 sm:w-28">
+            <span className="relative mt-2 inline-flex h-24 w-24 items-center justify-center rounded-full bg-mint-deep text-white shadow-pop sm:h-28 sm:w-28">
               <span className="absolute inset-0 rounded-full bg-mint" style={{ animation: "pulse-ring 1.6s ease-out infinite" }} />
               <Play className="relative h-12 w-12 translate-x-1 fill-white" />
             </span>
-            <span className="text-lg font-bold text-mint">Tap to start!</span>
+            <span className="text-lg font-bold text-mint-deep">Tap to start!</span>
           </button>
         </motion.div>
       )}

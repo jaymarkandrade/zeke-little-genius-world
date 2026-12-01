@@ -41,30 +41,30 @@ export default function Today() {
         </div>
       </div>
       {/* winding path */}
-      <ol className="relative flex w-full flex-col items-center gap-2 py-2" aria-label="Adventure path">
+      <ol className="relative flex w-full flex-col items-center gap-2 overflow-x-clip py-2" aria-label="Adventure path">
         {plan.map((s, i) => {
           const isDone = done.includes(s.id);
           const isNext = !isDone && plan.findIndex((p) => !done.includes(p.id)) === i;
-          const offset = [0, 28, 0, -28][i % 4];
+          const offset = [0, 12, 0, -12][i % 4];
           return (
             <li key={s.id} className="flex w-full flex-col items-center">
               {i > 0 && <span className="h-6 w-2 rounded-full" style={{ background: isDone || isNext ? "#2fc99a" : "#d9d4e3" }} aria-hidden />}
-              <motion.div initial={{ opacity: 0, x: offset * 2 }} animate={{ opacity: 1, x: `${offset}%` }} transition={{ delay: i * 0.08 }} className="w-full max-w-sm">
+              <motion.div initial={{ opacity: 0, x: offset * 2 }} animate={{ opacity: 1, x: `${offset}%` }} transition={{ delay: i * 0.08 }} className="w-[min(100%,24rem)]">
                 <Link
                   href={s.href}
                   onClick={() => sfx("whoosh")}
                   className={`relative flex items-center gap-3 rounded-[2rem] p-3 shadow-pop ${isNext ? "ring-[6px] ring-sun" : ""}`}
                   style={{ background: s.bg }}
-                  aria-label={`Step ${i + 1}: ${s.title}${isDone ? ", done" : ""}`}
+
                 >
                   <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl font-bold shadow-pop-sm ${isDone ? "bg-sun" : "bg-white"}`}>{isDone ? "★" : i + 1}</span>
                   <Art id={s.art} className="h-16 w-16 shrink-0" />
                   <span className="flex flex-col">
                     <span className="text-xl font-bold leading-tight">{s.title}</span>
-                    <span className="text-sm font-semibold text-ink-soft">{s.catTitle}</span>
+                    <span className="text-sm font-semibold text-ink">{s.catTitle}</span>
                   </span>
                   {isNext && (
-                    <motion.span className="absolute -right-2 -top-3 rounded-full bg-coral px-3 py-1 text-sm font-bold text-white shadow-pop-sm" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 1.2 }}>
+                    <motion.span className="absolute -right-2 -top-3 rounded-full bg-coral-deep px-3 py-1 text-sm font-bold text-white shadow-pop-sm" animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 1.2 }}>
                       Next!
                     </motion.span>
                   )}

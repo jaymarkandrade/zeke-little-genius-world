@@ -41,7 +41,7 @@ export function LeoSays({
         >
           <span className="absolute -left-2 bottom-4 h-5 w-5 rotate-45 bg-white" aria-hidden />
           <span className="relative">{text}</span>
-          <Volume2 className="relative h-5 w-5 shrink-0 text-grape" aria-hidden />
+          <Volume2 className="relative h-5 w-5 shrink-0 text-grape-deep" aria-hidden />
         </motion.button>
       </AnimatePresence>
     </div>

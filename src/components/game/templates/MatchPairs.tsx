@@ -102,7 +102,7 @@ export function MatchPairs({
                     style={{ background: p.bg ?? "#fff8ec" }}
                   >
                     {p.target}
-                    {done && <span className="absolute -right-2 -top-2 grid h-9 w-9 place-items-center rounded-full bg-mint text-xl text-white shadow-pop-sm">✓</span>}
+                    {done && <span className="absolute -right-2 -top-2 grid h-9 w-9 place-items-center rounded-full bg-mint-deep text-xl text-white shadow-pop-sm">✓</span>}
                   </motion.div>
                 </DropZone>
               );

@@ -110,7 +110,7 @@ export function ExploreGrid({
                 {sel.tag && <span className="text-sm font-bold uppercase tracking-wide text-ink-soft">{sel.tag}</span>}
                 <span className="text-base font-semibold text-ink-soft sm:text-xl">{sel.lines.slice(1).join(" ")}</span>
               </div>
-              <button type="button" aria-label="Hear it again" onClick={() => void tap(sel)} className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-grape text-white shadow-pop-sm">
+              <button type="button" aria-label="Hear it again" onClick={() => void tap(sel)} className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-grape-deep text-white shadow-pop-sm">
                 <Volume2 className="h-7 w-7" />
               </button>
             </motion.div>

@@ -294,7 +294,7 @@ function Picker({ label, children }: { label: string; children: ReactNode }) {
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className={`flex h-12 items-center gap-1 rounded-2xl px-3 text-base font-bold shadow-pop-sm ${on ? "bg-grape text-white" : "bg-cream"}`}>
+    <button type="button" aria-pressed={on} onClick={onClick} className={`flex h-12 items-center gap-1 rounded-2xl px-3 text-base font-bold shadow-pop-sm ${on ? "bg-grape-deep text-white" : "bg-cream"}`}>
       {children}
     </button>
   );

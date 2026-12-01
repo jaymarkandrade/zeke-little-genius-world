@@ -42,7 +42,7 @@ export function Dashboard() {
             {BADGES.map((b) => {
               const has = ins.badges.some((x) => x.id === b.id);
               return (
-                <div key={b.id} className={`flex w-20 flex-col items-center text-center text-xs font-semibold ${has ? "" : "opacity-40"}`} title={b.name}>
+                <div key={b.id} className={`flex w-20 flex-col items-center text-center text-xs font-semibold ${has ? "" : "text-ink-soft"}`} title={b.name}>
                   <BadgeMedal color={b.emojiColor} locked={!has} size={44} />
                   {b.name}
                 </div>
@@ -106,7 +106,7 @@ function MinutesChart({ days }: { days: Insights["days"] }) {
         </table>
       ) : (
         <div className="relative">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Minutes played per day for the last 14 days. Total ${days.reduce((a, d) => a + d.minutes, 0)} minutes.`} onMouseLeave={() => setHover(null)}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="group" aria-label={`Minutes played per day for the last 14 days. Total ${days.reduce((a, d) => a + d.minutes, 0)} minutes.`} onMouseLeave={() => setHover(null)}>
             {[0, nice / 2, nice].map((v) => (
               <g key={v}>
                 <line x1={padL} x2={W} y1={y(v)} y2={y(v)} stroke="#3a2e4f" strokeOpacity="0.1" />

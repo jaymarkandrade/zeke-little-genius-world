@@ -53,7 +53,7 @@ export function ChoiceGrid<T extends string | number>({
   return (
     <div
       className="grid w-full max-w-3xl gap-3 sm:gap-5"
-      style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
+      style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, minWidth: 0 }}
       role="group"
       onKeyDown={(e) => {
         const btns = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
@@ -88,7 +88,7 @@ export function ChoiceGrid<T extends string | number>({
             }
             transition={glow ? { duration: 1, repeat: Infinity } : { type: "spring", stiffness: 300, damping: 18 }}
             whileTap={{ scale: 0.94 }}
-            className={`relative grid aspect-square min-h-24 place-items-center overflow-hidden rounded-[1.75rem] p-2 shadow-pop transition-shadow sm:p-4 ${glow ? "ring-[6px] ring-sun" : ""} ${right === c.id ? "ring-[6px] ring-mint" : ""} ${tileClass}`}
+            className={`relative grid aspect-square min-h-24 min-w-0 w-full place-items-center overflow-hidden rounded-[1.75rem] p-2 shadow-pop transition-shadow sm:p-4 ${glow ? "ring-[6px] ring-sun" : ""} ${right === c.id ? "ring-[6px] ring-mint" : ""} ${tileClass}`}
             style={{ background: c.bg ?? "#ffffff" }}
           >
             {c.content}

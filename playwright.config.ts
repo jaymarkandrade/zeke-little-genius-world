@@ -29,7 +29,7 @@ export default defineConfig({
   use: { baseURL: BASE, trace: "off", screenshot: "only-on-failure" },
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: "npx --yes serve out -l 3100 --no-request-logging", url: BASE, reuseExistingServer: true, timeout: 60_000 },
+    : { command: "node scripts/serve-out.mjs 3100", url: BASE, reuseExistingServer: true, timeout: 60_000 },
   projects: [
     ...SIZES.map((s) => ({
       name: s.name,
@@ -47,6 +47,11 @@ export default defineConfig({
     { name: "phase4-touch", testMatch: /phase4\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const } },
     { name: "phase5", testMatch: /phase5\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const, acceptDownloads: true } },
     { name: "phase5-touch", testMatch: /phase5\.spec\.ts/, timeout: 120_000, use: { ...CHROME, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" as const, acceptDownloads: true } },
+    { name: "offline", testMatch: /offline\.spec\.ts/, use: { ...CHROME, viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" as const, serviceWorkers: "allow" as const } },
+    { name: "a11y", testMatch: /a11y\.spec\.ts/, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const } },
+    // WebKit = Safari's engine (closest available stand-in for iPhone/iPad Safari on Windows)
+    { name: "webkit-ipad", testMatch: /(interactions|phase2|phase3)\.spec\.ts/, timeout: 120_000, use: { ...devices["iPad (gen 7)"], reducedMotion: "reduce" as const } },
+    { name: "webkit-iphone", testMatch: /(interactions|layout)\.spec\.ts/, timeout: 120_000, use: { ...devices["iPhone 13"], reducedMotion: "reduce" as const } },
     { name: "content", testMatch: /content\.spec\.ts/, use: { ...CHROME } },
   ],
 });

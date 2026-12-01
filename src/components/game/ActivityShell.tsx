@@ -56,7 +56,7 @@ export function ActivityShell({
       <div className="flex flex-wrap items-end justify-between gap-2">
         <LeoSays text={prompt} speak={speak} mood={speaking ? "talk" : (mood ?? "idle")} size={88} compact />
         {total !== undefined && index !== undefined && (
-          <div className="mb-4 flex gap-1.5" aria-label={`Round ${Math.min(index + 1, total)} of ${total}`}>
+          <div className="mb-4 flex gap-1.5" role="img" aria-label={`Round ${Math.min(index + 1, total)} of ${total}`}>
             {Array.from({ length: total }).map((_, i) => (
               <svg key={i} viewBox="0 0 100 100" className={`h-6 w-6 transition-transform sm:h-8 sm:w-8 ${i === index ? "scale-125" : ""}`} aria-hidden>
                 <path

@@ -70,7 +70,7 @@ function VehicleCards() {
                 {groupName(v)}
               </span>
               <span className="rounded-full bg-cream px-3 py-1 text-sm font-bold">{placeOf(v).name}</span>
-              <button type="button" onClick={() => void playVehicle(v.sound)} className="flex min-h-11 items-center gap-1 rounded-full bg-grape-soft px-4 text-base font-bold text-grape">
+              <button type="button" onClick={() => void playVehicle(v.sound)} className="flex min-h-11 items-center gap-1 rounded-full bg-grape-soft px-4 text-base font-bold text-grape-deep">
                 <Volume2 className="h-4 w-4" /> {v.says}
               </button>
             </div>
@@ -159,7 +159,7 @@ export function GuessSound({ list = VEHICLES, activityKey = `${CAT}/sound`, titl
                   setTimeout(() => void play(), 2600);
                 }
               }}
-              className="relative grid h-24 w-24 place-items-center rounded-full bg-grape text-white shadow-pop"
+              className="relative grid h-24 w-24 place-items-center rounded-full bg-grape-deep text-white shadow-pop"
               aria-label="Play the sound again"
               data-testid="listen"
             >
@@ -266,7 +266,7 @@ function VehicleColoring() {
       <div className="flex w-full flex-col items-center gap-4">
         <div className="flex w-full gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" role="radiogroup" aria-label="Pictures">
           {VEHICLE_PAGES.map((cp, k) => (
-            <button key={cp.id} type="button" role="radio" aria-checked={page === k} onClick={() => { sfx("whoosh"); setPage(k); void say(`Let's color the ${cp.name.toLowerCase()}!`); }} className={`h-11 shrink-0 rounded-full px-3 text-base font-bold shadow-pop-sm sm:h-12 sm:px-4 sm:text-lg ${page === k ? "bg-grape text-white" : "bg-white"}`}>
+            <button key={cp.id} type="button" role="radio" aria-checked={page === k} onClick={() => { sfx("whoosh"); setPage(k); void say(`Let's color the ${cp.name.toLowerCase()}!`); }} className={`h-11 shrink-0 rounded-full px-3 text-base font-bold shadow-pop-sm sm:h-12 sm:px-4 sm:text-lg ${page === k ? "bg-grape-deep text-white" : "bg-white"}`}>
               {cp.name}
             </button>
           ))}

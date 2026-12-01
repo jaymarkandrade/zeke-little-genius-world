@@ -247,7 +247,7 @@ function ToolBtn({ on, label, onClick, children }: { on?: boolean; label: string
         sfx("tap");
         onClick();
       }}
-      className={`flex h-14 min-w-14 flex-col items-center justify-center rounded-2xl px-2 text-xs font-bold shadow-pop-sm [&_svg]:h-6 [&_svg]:w-6 ${on ? "bg-grape text-white" : "bg-white text-ink"}`}
+      className={`flex h-14 min-w-14 flex-col items-center justify-center rounded-2xl px-2 text-xs font-bold shadow-pop-sm [&_svg]:h-6 [&_svg]:w-6 ${on ? "bg-grape-deep text-white" : "bg-white text-ink"}`}
     >
       {children}
       <span>{label}</span>

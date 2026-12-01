@@ -55,7 +55,7 @@ export function Celebration({
               className="flex w-full max-w-lg flex-col items-center gap-3 rounded-[2.5rem] bg-cream p-6 text-center shadow-pop sm:p-8"
             >
               <Leo mood="cheer" size={150} />
-              <h2 className="text-3xl font-bold text-grape sm:text-4xl">{title}</h2>
+              <h2 className="text-3xl font-bold text-grape-deep sm:text-4xl">{title}</h2>
               <div className="flex gap-2" aria-label={`${stars} stars`}>
                 {Array.from({ length: stars }).map((_, i) => (
                   <motion.svg

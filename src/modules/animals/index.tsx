@@ -87,7 +87,7 @@ function SoundButton({ onPlay, autoplay }: { onPlay: () => Promise<void>; autopl
           setTimeout(() => void onPlay(), 1200);
         }
       }}
-      className="relative grid h-24 w-24 place-items-center rounded-full bg-grape text-white shadow-pop active:translate-y-1 sm:h-28 sm:w-28"
+      className="relative grid h-24 w-24 place-items-center rounded-full bg-grape-deep text-white shadow-pop active:translate-y-1 sm:h-28 sm:w-28"
       aria-label="Play the sound again"
       data-testid="listen"
     >
@@ -140,7 +140,7 @@ function MatchSound() {
                 void playAnimal(a.sound!);
               }}
             >
-              <Volume2 className="h-10 w-10 text-grape" />
+              <Volume2 className="h-10 w-10 text-grape-deep" />
               <span className="text-base font-bold sm:text-lg">{a.says}</span>
             </span>
           ),

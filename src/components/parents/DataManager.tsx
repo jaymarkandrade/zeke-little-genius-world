@@ -42,7 +42,7 @@ export function DataManager() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => void downloadBackup().then(() => setMsg("Backup saved to your downloads."))} className="flex h-12 items-center gap-2 rounded-xl bg-grape px-4 font-bold text-white" data-testid="backup">
+        <button type="button" onClick={() => void downloadBackup().then(() => setMsg("Backup saved to your downloads."))} className="flex h-12 items-center gap-2 rounded-xl bg-grape-deep px-4 font-bold text-white" data-testid="backup">
           <Download className="h-5 w-5" /> Save a backup
         </button>
         <button type="button" onClick={() => file.current?.click()} className="flex h-12 items-center gap-2 rounded-xl bg-white px-4 font-bold shadow-pop-sm">

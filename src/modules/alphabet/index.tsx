@@ -69,8 +69,9 @@ function LetterCards() {
             </motion.button>
           </div>
         )}
+        stripLabel={(l) => `${l.upper}`}
         strip={(l, _, active) => (
-          <span className={`grid h-11 w-11 place-items-center rounded-xl font-letter text-2xl font-bold shadow-pop-sm sm:h-12 sm:w-12 ${active ? "scale-110 text-white" : "bg-white"}`} style={active ? { background: l.color } : { color: l.color }}>
+          <span className={`grid h-11 w-11 place-items-center rounded-xl font-letter text-2xl font-bold shadow-pop-sm sm:h-12 sm:w-12 ${active ? "scale-110 text-white" : "bg-white"}`} style={active ? { background: l.color } : { borderBottom: `4px solid ${l.color}` }}>
             {l.upper}
           </span>
         )}
@@ -163,7 +164,7 @@ function TraceLetters() {
     <div className="flex flex-col items-center">
       <div className="mb-1 flex gap-2" role="radiogroup" aria-label="Letter size">
         {[false, true].map((v) => (
-          <button key={String(v)} type="button" role="radio" aria-checked={lower === v} onClick={() => setLower(v)} className={`h-12 rounded-full px-5 font-letter text-2xl font-bold shadow-pop-sm ${lower === v ? "bg-grape text-white" : "bg-white"}`}>
+          <button key={String(v)} type="button" role="radio" aria-checked={lower === v} onClick={() => setLower(v)} className={`h-12 rounded-full px-5 font-letter text-2xl font-bold shadow-pop-sm ${lower === v ? "bg-grape-deep text-white" : "bg-white"}`}>
             {v ? "abc" : "ABC"}
           </button>
         ))}
@@ -236,7 +237,7 @@ function MissingLetter() {
             <div className="flex gap-2 sm:gap-3">
               {run.map((l, k) => (
                 <div key={l.upper} className={`grid h-20 w-16 place-items-center rounded-2xl shadow-pop-sm sm:h-28 sm:w-24 ${k === gap ? "border-4 border-dashed border-grape bg-grape-soft" : "bg-white"}`}>
-                  {k === gap ? <span className="text-5xl font-bold text-grape">?</span> : <Big ch={l.upper} color={l.color} className="text-5xl sm:text-7xl" />}
+                  {k === gap ? <span className="text-5xl font-bold text-grape-deep">?</span> : <Big ch={l.upper} color={l.color} className="text-5xl sm:text-7xl" />}
                 </div>
               ))}
             </div>
@@ -262,7 +263,7 @@ function LetterSort() {
         const pics = sample(ALPHABET, n);
         return {
           bins: [
-            { id: "letters", label: "the letter box", color: "#9468f5", header: <span className="font-letter text-grape">ABC</span> },
+            { id: "letters", label: "the letter box", color: "#9468f5", header: <span className="font-letter text-grape-deep">ABC</span> },
             { id: "pictures", label: "the picture box", color: "#2fc99a", header: <Art id="star" className="h-10 w-10" /> },
           ],
           items: shuffle([

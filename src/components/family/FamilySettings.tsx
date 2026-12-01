@@ -35,7 +35,7 @@ export function FamilySettings() {
                 {w.label}
                 <div className="text-xs font-semibold text-ink-soft">{w.full}</div>
               </div>
-              <label className="flex h-11 cursor-pointer items-center gap-1 rounded-xl bg-grape px-3 font-bold text-white">
+              <label className="flex h-11 cursor-pointer items-center gap-1 rounded-xl bg-grape-deep px-3 font-bold text-white">
                 <Camera className="h-4 w-4" /> {portraits[w.id] ? "Change photo" : "Add photo"}
                 <input type="file" accept="image/*" className="sr-only" data-testid={`portrait-${w.id}`} onChange={(e) => e.target.files?.[0] && void setPortrait(w.id, e.target.files[0])} />
               </label>
@@ -58,7 +58,7 @@ export function FamilySettings() {
             <option value="mama">Mama</option>
             <option value="papa">Papa</option>
           </select>
-          <button type="button" onClick={() => albumInput.current?.click()} className="flex h-11 items-center gap-1 rounded-xl bg-grape px-3 font-bold text-white">
+          <button type="button" onClick={() => albumInput.current?.click()} className="flex h-11 items-center gap-1 rounded-xl bg-grape-deep px-3 font-bold text-white">
             <ImagePlus className="h-4 w-4" /> Add photos
           </button>
           <input ref={albumInput} type="file" accept="image/*" multiple className="sr-only" data-testid="album-input" onChange={async (e) => { for (const f of Array.from(e.target.files ?? [])) await addAlbumPhoto(albumWho, f); e.target.value = ""; }} />
@@ -93,13 +93,13 @@ export function FamilySettings() {
               ["jayMark", "Jay Mark"],
             ] as [keyof SpokenNames, string][]
           ).map(([k, label]) => (
-            <label key={k} className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl bg-cream p-2">
-              <span className="w-full font-semibold xs:w-24 xs:shrink-0">{label}</span>
-              <input value={sp[k]} onChange={(e) => setSpoken({ [k]: e.target.value || DEFAULT_SPOKEN[k] })} className="h-11 w-0 min-w-0 flex-1 rounded-xl border-2 border-grape-soft bg-white px-2" />
+            <div key={k} className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl bg-cream p-2">
+              <label htmlFor={`say-${k}`} className="w-full font-semibold xs:w-24 xs:shrink-0">{label}</label>
+              <input id={`say-${k}`} value={sp[k]} onChange={(e) => setSpoken({ [k]: e.target.value || DEFAULT_SPOKEN[k] })} className="h-11 w-0 min-w-0 flex-1 rounded-xl border-2 border-grape-soft bg-white px-2" />
               <button type="button" onClick={() => void say(sp[k])} className="h-11 shrink-0 rounded-xl bg-white px-3 font-bold">
                 Test
               </button>
-            </label>
+            </div>
           ))}
         </div>
       </div>

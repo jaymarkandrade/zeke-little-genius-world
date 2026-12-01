@@ -40,12 +40,26 @@ function run<T>(store: StoreName, mode: IDBTransactionMode, fn: (s: IDBObjectSto
   );
 }
 
+// Some browsers (older iOS Safari, WebKit on Windows) can't store Blob objects in
+// IndexedDB. Store blobs as { bytes, type } and turn them back into Blobs on read.
+interface PackedBlob {
+  __blob: ArrayBuffer;
+  type: string;
+}
+const isPacked = (v: unknown): v is PackedBlob => !!v && typeof v === "object" && "__blob" in (v as object);
+const unpack = <T,>(v: unknown): T => (isPacked(v) ? (new Blob([v.__blob], { type: v.type }) as unknown as T) : (v as T));
+async function pack(v: unknown): Promise<unknown> {
+  if (typeof Blob !== "undefined" && v instanceof Blob) return { __blob: await v.arrayBuffer(), type: v.type } satisfies PackedBlob;
+  return v;
+}
+
 export const idb = {
-  get<T>(store: StoreName, key: IDBValidKey) {
-    return run<T | undefined>(store, "readonly", (s) => s.get(key) as IDBRequest<T | undefined>);
+  async get<T>(store: StoreName, key: IDBValidKey) {
+    return unpack<T | undefined>(await run<unknown>(store, "readonly", (s) => s.get(key)));
   },
-  put(store: StoreName, value: unknown, key?: IDBValidKey) {
-    return run(store, "readwrite", (s) => s.put(value, key));
+  async put(store: StoreName, value: unknown, key?: IDBValidKey) {
+    const v = await pack(value);
+    return run(store, "readwrite", (s) => s.put(v, key));
   },
   delete(store: StoreName, key: IDBValidKey) {
     return run(store, "readwrite", (s) => s.delete(key));
@@ -53,8 +67,8 @@ export const idb = {
   clear(store: StoreName) {
     return run(store, "readwrite", (s) => s.clear());
   },
-  all<T>(store: StoreName) {
-    return run<T[]>(store, "readonly", (s) => s.getAll() as IDBRequest<T[]>);
+  async all<T>(store: StoreName) {
+    return (await run<unknown[]>(store, "readonly", (s) => s.getAll())).map((v) => unpack<T>(v));
   },
   keys(store: StoreName) {
     return run<IDBValidKey[]>(store, "readonly", (s) => s.getAllKeys());

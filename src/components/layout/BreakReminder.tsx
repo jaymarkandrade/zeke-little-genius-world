@@ -33,7 +33,7 @@ export function BreakReminder() {
         <motion.div className="fixed inset-0 z-[75] grid place-items-center bg-grape/40 p-4 backdrop-blur" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label="Break time">
           <div className="flex max-w-md flex-col items-center gap-3 rounded-[2.5rem] bg-cream p-6 text-center shadow-pop">
             <Leo mood="sleep" size={150} />
-            <h2 className="text-3xl font-bold text-grape">Break time, Zeke!</h2>
+            <h2 className="text-3xl font-bold text-grape-deep">Break time, Zeke!</h2>
             <p className="text-xl font-semibold text-ink-soft">Let&apos;s stretch and drink some water.</p>
             <BigButton
               tone="mint"

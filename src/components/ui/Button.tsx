@@ -7,11 +7,11 @@ type Size = "sm" | "md" | "lg" | "xl";
 
 const TONES: Record<Tone, string> = {
   sun: "bg-sun text-ink",
-  coral: "bg-coral text-white",
-  sky: "bg-sky text-white",
-  mint: "bg-mint text-white",
-  grape: "bg-grape text-white",
-  bubble: "bg-bubble text-white",
+  coral: "bg-coral-deep text-white",
+  sky: "bg-sky-deep text-white",
+  mint: "bg-mint-deep text-white",
+  grape: "bg-grape-deep text-white",
+  bubble: "bg-bubble-deep text-white",
   leaf: "bg-leaf text-ink",
   white: "bg-white text-ink",
 };

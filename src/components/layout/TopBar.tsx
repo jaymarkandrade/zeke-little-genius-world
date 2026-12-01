@@ -66,10 +66,10 @@ export function TopBar() {
             <ArrowLeft className="h-7 w-7" />
           </IconButton>
         ) : (
-          <Link href="/" className="flex items-center gap-2" aria-label="Zeke's Little Genius World home">
+          <Link href="/" className="flex items-center gap-2">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-sun text-2xl font-bold shadow-pop-sm sm:h-14 sm:w-14">Z</span>
             <span className="hidden text-xl font-bold leading-none text-ink md:block">
-              Zeke&apos;s <span className="text-coral">Little</span> <span className="text-sky">Genius</span> <span className="text-mint">World</span>
+              Zeke&apos;s <span className="text-coral-deep">Little</span> <span className="text-sky-deep">Genius</span> <span className="text-mint-deep">World</span>
             </span>
           </Link>
         )}

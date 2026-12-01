@@ -59,7 +59,9 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const c = await caches.open(CACHE);
-      const hit = await c.match(req, { ignoreSearch: url.pathname.startsWith("/_next/") });
+      // Next's route payloads (/x/index.txt?_rsc=…, /_next/…) are cached without the query string.
+      const ignoreSearch = url.pathname.startsWith("/_next/") || url.pathname.endsWith(".txt");
+      const hit = await c.match(req, { ignoreSearch });
       if (hit) return hit;
       try {
         const net = await fetch(req);

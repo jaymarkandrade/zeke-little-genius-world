@@ -60,7 +60,7 @@ function Explore({ inside = false }: { inside?: boolean }) {
       <div className="flex w-full flex-col items-center gap-3 md:flex-row md:items-start md:justify-center md:gap-8">
         {sel && (
           <motion.div key={sel.id + mk} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-md rounded-[2rem] bg-white p-3 text-center shadow-pop md:hidden" data-testid="body-label-sm">
-            <div className="text-3xl font-bold uppercase tracking-wide text-coral">{sel.name}</div>
+            <div className="text-3xl font-bold uppercase tracking-wide text-coral-deep">{sel.name}</div>
             <p className="text-lg font-semibold text-ink-soft">{sel.use}</p>
           </motion.div>
         )}
@@ -71,7 +71,7 @@ function Explore({ inside = false }: { inside?: boolean }) {
           {!inside && (
             <div className="flex justify-center gap-2" role="radiogroup" aria-label="Level">
               {LEVELS.map((l, i) => (
-                <button key={l.n} type="button" role="radio" aria-checked={lvl === i} onClick={() => setLvl(i)} className={`h-12 rounded-full px-4 font-bold shadow-pop-sm ${lvl === i ? "bg-grape text-white" : "bg-white"}`}>
+                <button key={l.n} type="button" role="radio" aria-checked={lvl === i} onClick={() => setLvl(i)} className={`h-12 rounded-full px-4 font-bold shadow-pop-sm ${lvl === i ? "bg-grape-deep text-white" : "bg-white"}`}>
                   {l.name}
                 </button>
               ))}
@@ -79,7 +79,7 @@ function Explore({ inside = false }: { inside?: boolean }) {
           )}
           {sel && (
             <motion.div key={sel.id + mk} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="hidden rounded-[2rem] bg-white p-4 text-center shadow-pop md:block" data-testid="body-label">
-              <div className="text-5xl font-bold uppercase tracking-wide text-coral">{sel.name}</div>
+              <div className="text-5xl font-bold uppercase tracking-wide text-coral-deep">{sel.name}</div>
               <p className="mt-1 text-xl font-semibold text-ink-soft">{sel.use}</p>
             </motion.div>
           )}
@@ -160,7 +160,7 @@ function BodyCards() {
             <div className="h-48 w-48 sm:h-60 sm:w-60">
               <PartView p={p} className="h-full w-full" />
             </div>
-            <div className="text-4xl font-bold uppercase text-coral sm:text-5xl">{p.name}</div>
+            <div className="text-4xl font-bold uppercase text-coral-deep sm:text-5xl">{p.name}</div>
             <p className="text-center text-xl font-semibold text-ink-soft">{p.use}</p>
           </div>
         )}

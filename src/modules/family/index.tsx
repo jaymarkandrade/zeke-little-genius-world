@@ -29,7 +29,7 @@ export function person(w: Who) {
 const Card = ({ w, big = false }: { w: Who; big?: boolean }) => (
   <div className="flex h-full w-full flex-col items-center justify-center gap-1">
     <Portrait who={w} className={big ? "h-36 w-36 sm:h-48 sm:w-48" : "aspect-square w-3/4"} />
-    <span className="text-xl font-bold sm:text-2xl" style={{ color: person(w).color }}>
+    <span className="border-b-4 text-xl font-bold sm:text-2xl" style={{ borderColor: person(w).color }}>
       {person(w).call}
     </span>
   </div>
@@ -67,10 +67,10 @@ function MyFamily() {
               className={`flex flex-col items-center gap-1 rounded-[2rem] bg-white p-2 shadow-pop sm:p-4 ${sel === w ? "ring-[6px] ring-sun" : ""}`}
             >
               <Portrait who={w} className="aspect-square w-full" />
-              <span className="text-2xl font-bold sm:text-4xl" style={{ color: person(w).color }}>
+              <span className="border-b-[6px] text-2xl font-bold sm:text-4xl" style={{ borderColor: person(w).color }}>
                 {person(w).call}
               </span>
-              {seen.has(w) && <Heart className="h-6 w-6 fill-coral text-coral" />}
+              {seen.has(w) && <Heart className="h-6 w-6 fill-coral text-coral-deep" />}
             </motion.button>
           ))}
         </div>

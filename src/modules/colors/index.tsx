@@ -88,7 +88,7 @@ function ColorFriends() {
           {COLORS.map((c) => (
             <motion.button key={c.id} type="button" onClick={() => tap(c)} whileTap={{ scale: 0.9 }} whileHover={{ rotate: -4 }} aria-label={c.name} className={`flex flex-col items-center rounded-3xl bg-white p-2 shadow-pop-sm ${sel?.id === c.id ? "ring-[5px] ring-grape" : ""}`} data-color={c.id}>
               <Splat c={c} className="h-16 w-16 sm:h-20 sm:w-20" />
-              <span className="text-lg font-bold" style={{ color: c.id === "white" ? "#8f8aa0" : c.deep }}>
+              <span className="text-lg font-bold" style={{ color: c.deep }}>
                 {c.name}
               </span>
             </motion.button>
@@ -161,7 +161,7 @@ function ColorBuckets() {
         const cs = sample(pool(lvl), lvl === 2 ? 3 : 2);
         const per = lvl === 0 ? 2 : 3;
         return {
-          bins: cs.map((c) => ({ id: c.id, label: `the ${c.name.toLowerCase()} bucket`, color: c.id === "white" ? "#c9c3d3" : c.hex, header: <><Splat c={c} className="h-10 w-10" /> <span style={{ color: c.id === "white" ? "#8f8aa0" : c.deep }}>{c.name}</span></> })),
+          bins: cs.map((c) => ({ id: c.id, label: `the ${c.name.toLowerCase()} bucket`, color: c.id === "white" ? "#c9c3d3" : c.hex, header: <><Splat c={c} className="h-10 w-10" /> <span style={{ color: c.deep }}>{c.name}</span></> })),
           items: shuffle(
             cs.flatMap((c) =>
               shuffle(c.things.map((_, k) => k))
@@ -196,7 +196,7 @@ function PaintTime() {
                 setPainted(new Set());
                 void say(`Let's color the ${cp.name.toLowerCase()}!`);
               }}
-              className={`h-11 shrink-0 rounded-full px-3 text-base font-bold shadow-pop-sm sm:h-12 sm:px-4 sm:text-lg ${page === k ? "bg-grape text-white" : "bg-white"}`}
+              className={`h-11 shrink-0 rounded-full px-3 text-base font-bold shadow-pop-sm sm:h-12 sm:px-4 sm:text-lg ${page === k ? "bg-grape-deep text-white" : "bg-white"}`}
             >
               {cp.name}
             </button>

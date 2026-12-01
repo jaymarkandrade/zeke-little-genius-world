@@ -45,7 +45,7 @@ export function QuizGame<T extends string | number>({
     <ActivityShell activityKey={activityKey} title={title} prompt={r.prompt} speak={r.speak} index={g.index} total={g.total} done={g.done} onAgain={g.restart}>
       <div className="flex w-full flex-col items-center gap-4 sm:gap-6">
         {r.listen && (
-          <button type="button" onClick={() => void say(r.speak ?? r.prompt)} className="relative grid h-24 w-24 place-items-center rounded-full bg-grape text-white shadow-pop active:translate-y-1 sm:h-28 sm:w-28" aria-label="Listen again" data-testid="listen">
+          <button type="button" onClick={() => void say(r.speak ?? r.prompt)} className="relative grid h-24 w-24 place-items-center rounded-full bg-grape-deep text-white shadow-pop active:translate-y-1 sm:h-28 sm:w-28" aria-label="Listen again" data-testid="listen">
             <span className="absolute inset-0 rounded-full bg-grape/60" style={{ animation: "pulse-ring 1.8s ease-out infinite" }} />
             <Volume2 className="relative h-12 w-12" />
           </button>

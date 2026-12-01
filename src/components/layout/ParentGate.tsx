@@ -80,7 +80,7 @@ export function ParentGate({ open, onClose, onPass }: { open: boolean; onClose: 
                   onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && !e.repeat && startHold()}
                   onKeyUp={stopHold}
                   onContextMenu={(e) => e.preventDefault()}
-                  className="relative mx-auto mt-5 grid h-28 w-28 touch-none place-items-center rounded-full bg-grape-soft font-bold text-grape"
+                  className="relative mx-auto mt-5 grid h-28 w-28 touch-none place-items-center rounded-full bg-grape-soft font-bold text-grape-deep"
                   data-testid="parent-hold"
                 >
                   <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
@@ -103,8 +103,8 @@ export function ParentGate({ open, onClose, onPass }: { open: boolean; onClose: 
                   className="h-14 rounded-2xl border-2 border-grape-soft px-4 text-center text-2xl font-bold outline-none focus:border-grape"
                   data-testid="parent-answer"
                 />
-                {err && <p className="text-coral">Not quite — here is a new one.</p>}
-                <button type="submit" className="h-14 rounded-2xl bg-grape text-lg font-bold text-white">
+                {err && <p className="text-coral-deep">Not quite — here is a new one.</p>}
+                <button type="submit" className="h-14 rounded-2xl bg-grape-deep text-lg font-bold text-white">
                   Enter
                 </button>
               </form>

@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS, resetSettings, updateSettings, useSettings } from "@/
 import { resetProgress } from "@/services/progress";
 import { Dashboard } from "@/components/parents/Dashboard";
 import { DataManager } from "@/components/parents/DataManager";
+import { OfflineAndInstall } from "@/components/parents/OfflineAndInstall";
 import { ParentGate } from "@/components/layout/ParentGate";
 import { parentUnlocked, unlockParents, lockParents } from "@/services/parent-session";
 import { useRouter } from "next/navigation";
@@ -62,20 +63,24 @@ function ParentArea({ onLock }: { onLock: () => void }) {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 px-3 pb-10 sm:px-6">
-      <h1 className="text-3xl font-bold">For Mama &amp; Papa</h1>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-3xl font-bold">For Mama &amp; Papa</h1>
+        <button type="button" onClick={onLock} className="flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 font-bold shadow-pop-sm" aria-label="Lock the parent area">
+          <LogOut className="h-5 w-5" /> Lock
+        </button>
+      </div>
       <p className="text-ink-soft">
         Everything here stays on this device. Nothing is sent anywhere. Learner: <b>{FAMILY.child.full}</b> (&ldquo;{FAMILY.child.nickname}&rdquo;).
       </p>
 
-      <div className="sticky top-[4.5rem] z-10 -mx-1 flex gap-1.5 overflow-x-auto rounded-2xl bg-cream/90 p-1 backdrop-blur sm:top-20" role="tablist" aria-label="Parent sections">
+      <div className="sticky top-[4.5rem] z-10 -mx-1 flex gap-1.5 overflow-x-auto rounded-2xl bg-cream/90 p-1 backdrop-blur sm:top-20">
+        <div className="flex shrink-0 gap-1.5" role="tablist" aria-label="Parent sections">
         {TABS.map(({ id, name, icon: I }) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`flex h-12 shrink-0 items-center gap-1.5 rounded-xl px-3 font-bold ${tab === id ? "bg-ink text-white" : "bg-white"}`}>
             <I className="h-5 w-5" /> {name}
           </button>
         ))}
-        <button type="button" onClick={onLock} className="ml-auto flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-white px-3 font-bold" aria-label="Lock the parent area">
-          <LogOut className="h-5 w-5" /> Lock
-        </button>
+        </div>
       </div>
 
       {tab === "progress" && (
@@ -105,7 +110,7 @@ function ParentArea({ onLock }: { onLock: () => void }) {
             ))}
           </select>
         </label>
-        <button type="button" className="h-12 self-start rounded-xl bg-grape px-5 font-bold text-white" onClick={() => void say(`Hello, Zeke! This is your Mama, ${FAMILY.mama.first}, and your Papa, ${FAMILY.papa.first}!`)}>
+        <button type="button" className="h-12 self-start rounded-xl bg-grape-deep px-5 font-bold text-white" onClick={() => void say(`Hello, Zeke! This is your Mama, ${FAMILY.mama.first}, and your Papa, ${FAMILY.papa.first}!`)}>
           Test voice
         </button>
       </Card>
@@ -153,6 +158,9 @@ function ParentArea({ onLock }: { onLock: () => void }) {
 
       {tab === "data" && (
         <>
+          <Card title="Offline & install">
+            <OfflineAndInstall />
+          </Card>
           <Card title="Backup, recordings & artwork">
             <DataManager />
           </Card>
@@ -168,7 +176,7 @@ function ParentArea({ onLock }: { onLock: () => void }) {
           <button type="button" className="h-12 rounded-xl bg-white px-4 font-bold shadow-pop-sm" onClick={() => confirm("Reset all settings to defaults?") && resetSettings()}>
             Reset settings
           </button>
-          <button type="button" className="h-12 rounded-xl bg-coral px-4 font-bold text-white shadow-pop-sm" onClick={() => confirm("Erase all of Zeke's stars and progress on this device?") && void resetProgress()}>
+          <button type="button" className="h-12 rounded-xl bg-coral-deep px-4 font-bold text-white shadow-pop-sm" onClick={() => confirm("Erase all of Zeke's stars and progress on this device?") && void resetProgress()}>
             Reset progress
           </button>
         </div>

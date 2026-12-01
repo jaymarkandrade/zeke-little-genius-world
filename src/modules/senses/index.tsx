@@ -117,7 +117,7 @@ function ListenCarefully() {
                   setTimeout(() => void play(), 2200);
                 }
               }}
-              className="relative grid h-24 w-24 place-items-center rounded-full bg-grape text-white shadow-pop"
+              className="relative grid h-24 w-24 place-items-center rounded-full bg-grape-deep text-white shadow-pop"
               aria-label="Play the sound again"
               data-testid="listen"
             >

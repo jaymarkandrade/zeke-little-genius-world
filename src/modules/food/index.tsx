@@ -46,7 +46,7 @@ function ProduceCards() {
             </motion.div>
             <div className="text-4xl font-bold sm:text-5xl">{f.name}</div>
             <div className="flex items-center gap-2">
-              <span className={`rounded-full px-3 py-1 text-sm font-bold uppercase text-white ${f.kind === "fruit" ? "bg-coral" : "bg-leaf"}`}>{f.kind}</span>
+              <span className={`rounded-full px-3 py-1 text-sm font-bold uppercase text-white ${f.kind === "fruit" ? "bg-coral-deep" : "bg-leaf"}`}>{f.kind}</span>
               <span className="flex items-center gap-1 rounded-full bg-cream px-3 py-1 text-sm font-bold">
                 <Splat c={colorBy(f.color)} className="h-5 w-5" /> {colorBy(f.color).name}
               </span>
@@ -54,6 +54,7 @@ function ProduceCards() {
             <p className="text-center text-lg font-semibold text-ink-soft">{f.fact}</p>
           </div>
         )}
+        stripLabel={(f) => f.name}
         strip={(f, _, active) => <span className={`grid h-12 w-12 place-items-center rounded-xl bg-white p-0.5 shadow-pop-sm ${active ? "ring-4 ring-grape" : ""}`}>{art(f, "h-full w-full")}</span>}
       />
     </ActivityShell>

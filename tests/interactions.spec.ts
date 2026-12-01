@@ -151,8 +151,13 @@ test("coloring: tap-fill a region and brush paint", async ({ page }) => {
   await open(page, "/learn/colors/paint/");
   const region = page.locator('[data-region="mane"]');
   await page.getByRole("radio", { name: "Color #2f7bf5" }).click();
-  const rb = (await region.boundingBox())!;
-  await page.mouse.click(rb.x + rb.width / 2, rb.y + 6); // top of the mane ring (face covers the middle)
+  // tap a point that is inside the mane ring (svg units 50,13) whatever the screen size
+  await page.getByTestId("paint-canvas").evaluate((svg) => svg.scrollIntoView({ block: "center" }));
+  const pt = await page.getByTestId("paint-canvas").evaluate((svg) => {
+    const q = new DOMPoint(50, 13).matrixTransform((svg as SVGSVGElement).getScreenCTM()!);
+    return [q.x, q.y];
+  });
+  await page.mouse.click(pt[0], pt[1]);
   await expect(region).toHaveAttribute("fill", "#2f7bf5");
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(region).toHaveAttribute("fill", "#ffffff");
@@ -170,7 +175,7 @@ test("number cards: tap objects to count", async ({ page }) => {
   await open(page, "/learn/numbers/learn/");
   await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByRole("button", { name: /^Number 3./ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "3 three", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Count balloon 1" }).click();
   await page.getByRole("button", { name: "Count balloon 2" }).click();
   await page.getByRole("button", { name: "Count balloon 3" }).click();

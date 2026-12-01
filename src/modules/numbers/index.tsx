@@ -90,7 +90,7 @@ function NumberCards() {
         onReplay={(k) => countAlong(k)}
         render={(k) => (
           <div className="flex flex-col items-center gap-3 rounded-[2.5rem] bg-white p-4 pb-12 shadow-pop sm:p-6 sm:pb-12">
-            <button type="button" onClick={() => countAlong(k)} aria-label={`Number ${k}. Count along`} className="flex items-center gap-4">
+            <button type="button" onClick={() => countAlong(k)} className="flex items-center gap-4">
               <Num n={k} className="text-[7rem] sm:text-[9rem]" />
               <span className="text-3xl font-bold capitalize text-ink-soft sm:text-4xl">{numberWord(k)}</span>
             </button>
@@ -109,8 +109,9 @@ function NumberCards() {
             />
           </div>
         )}
+        stripLabel={(k) => `${k}`}
         strip={(k, _, active) => (
-          <span className={`grid h-11 w-11 place-items-center rounded-xl font-letter text-xl font-bold shadow-pop-sm sm:h-12 sm:w-12 ${active ? "scale-110 text-white" : "bg-white"}`} style={active ? { background: numberColor(k) } : { color: numberColor(k) }}>
+          <span className={`grid h-11 w-11 place-items-center rounded-xl font-letter text-xl font-bold shadow-pop-sm sm:h-12 sm:w-12 ${active ? "scale-110 text-white" : "bg-white"}`} style={active ? { background: numberColor(k) } : { borderBottom: `4px solid ${numberColor(k)}` }}>
             {k}
           </span>
         )}

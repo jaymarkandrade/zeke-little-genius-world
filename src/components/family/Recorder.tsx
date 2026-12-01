@@ -60,14 +60,14 @@ export function Recorder({ phrase, label }: { phrase: string; label?: string }) 
     <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-cream p-2">
       <span className="min-w-32 flex-1 font-semibold">
         {label ?? phrase}
-        {has && <span className="ml-2 rounded-full bg-mint px-2 text-xs font-bold text-white">your voice</span>}
+        {has && <span className="ml-2 rounded-full bg-mint-deep px-2 text-xs font-bold text-white">your voice</span>}
       </span>
       {rec ? (
-        <button type="button" onClick={stop} className="flex h-11 items-center gap-1 rounded-xl bg-coral px-3 font-bold text-white">
+        <button type="button" onClick={stop} className="flex h-11 items-center gap-1 rounded-xl bg-coral-deep px-3 font-bold text-white">
           <Square className="h-4 w-4" /> Stop
         </button>
       ) : (
-        <button type="button" onClick={() => void start()} className="flex h-11 items-center gap-1 rounded-xl bg-grape px-3 font-bold text-white">
+        <button type="button" onClick={() => void start()} className="flex h-11 items-center gap-1 rounded-xl bg-grape-deep px-3 font-bold text-white">
           <Mic className="h-4 w-4" /> Record
         </button>
       )}
@@ -79,7 +79,7 @@ export function Recorder({ phrase, label }: { phrase: string; label?: string }) 
           <Trash2 className="h-4 w-4" />
         </button>
       )}
-      {err && <p className="w-full text-sm text-coral">{err}</p>}
+      {err && <p className="w-full text-sm text-coral-deep">{err}</p>}
     </div>
   );
 }

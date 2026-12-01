@@ -14,6 +14,7 @@ export function Flashcards<T>({
   onShow,
   onReplay,
   strip,
+  stripLabel,
   index: controlled,
   onIndex,
 }: {
@@ -22,6 +23,7 @@ export function Flashcards<T>({
   onShow: (item: T, i: number) => void;
   onReplay: (item: T, i: number) => void;
   strip?: (item: T, i: number, active: boolean) => ReactNode;
+  stripLabel?: (item: T, i: number) => string;
   index?: number;
   onIndex?: (i: number) => void;
 }) {
@@ -82,7 +84,7 @@ export function Flashcards<T>({
             type="button"
             aria-label="Hear it again"
             onClick={() => onReplay(items[index], index)}
-            className="absolute -bottom-4 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-grape text-white shadow-pop-sm active:translate-y-0.5"
+            className="absolute -bottom-4 left-1/2 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-grape-deep text-white shadow-pop-sm active:translate-y-0.5"
           >
             <Volume2 className="h-7 w-7" />
           </button>
@@ -94,7 +96,7 @@ export function Flashcards<T>({
       {strip && (
         <div className="mt-4 flex w-full max-w-5xl flex-wrap justify-center gap-1.5 sm:gap-2">
           {items.map((it, i) => (
-            <button key={i} type="button" onClick={() => go(i)} aria-label={`Card ${i + 1}`} aria-current={i === index}>
+            <button key={i} type="button" onClick={() => go(i)} aria-label={stripLabel ? stripLabel(it, i) : `Card ${i + 1}`} aria-current={i === index}>
               {strip(it, i, i === index)}
             </button>
           ))}

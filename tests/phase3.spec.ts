@@ -105,10 +105,10 @@ test("parents: album photos show in My Family Album", async ({ page }) => {
 
 test("parents: pronunciation can be changed and is kept", async ({ page }) => {
   await openParents(page, "Family & voice");
-  const input = page.locator("label", { hasText: "Yzekiel" }).locator("input").first();
+  const input = page.getByLabel("Yzekiel", { exact: true });
   await input.fill("Ee-zeh-kyel");
   await page.reload();
   await page.locator("[data-testid=start-gate][data-ready=yes]").click();
   await page.getByRole("tab", { name: "Family & voice" }).click();
-  await expect(page.locator("label", { hasText: "Yzekiel" }).locator("input").first()).toHaveValue("Ee-zeh-kyel");
+  await expect(page.getByLabel("Yzekiel", { exact: true })).toHaveValue("Ee-zeh-kyel");
 });

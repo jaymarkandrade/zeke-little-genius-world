@@ -84,7 +84,7 @@ function WhatsMissing() {
         <div className="relative flex min-h-36 w-full max-w-3xl flex-wrap items-center justify-center gap-3 rounded-[2rem] bg-white/80 p-4 shadow-pop sm:gap-5">
           {phase === "hide" ? (
             <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-2 py-4">
-              <Eye className="h-16 w-16 text-grape" />
+              <Eye className="h-16 w-16 text-grape-deep" />
               <span className="text-2xl font-bold">Close your eyes!</span>
             </motion.div>
           ) : (
@@ -94,7 +94,7 @@ function WhatsMissing() {
               </motion.div>
             ))
           )}
-          {phase === "ask" && <div className="grid h-24 w-24 place-items-center rounded-3xl border-4 border-dashed border-grape bg-grape-soft text-5xl font-bold text-grape sm:h-28 sm:w-28">?</div>}
+          {phase === "ask" && <div className="grid h-24 w-24 place-items-center rounded-3xl border-4 border-dashed border-grape bg-grape-soft text-5xl font-bold text-grape-deep sm:h-28 sm:w-28">?</div>}
         </div>
         {phase === "ask" && (
           <ChoiceGrid
@@ -391,7 +391,7 @@ function PatternGame({ activityKey, title, kind }: { activityKey: string; title:
                   {t.node}
                 </motion.div>
               ))}
-              <div className="grid h-12 w-12 place-items-center rounded-2xl border-4 border-dashed border-grape bg-grape-soft text-3xl font-bold text-grape xs:h-14 xs:w-14 sm:h-20 sm:w-20">?</div>
+              <div className="grid h-12 w-12 place-items-center rounded-2xl border-4 border-dashed border-grape bg-grape-soft text-3xl font-bold text-grape-deep xs:h-14 xs:w-14 sm:h-20 sm:w-20">?</div>
             </div>
           ),
           cols: 3,
@@ -429,7 +429,7 @@ function SoundPattern() {
                   {art(ANIMALS.find((q) => q.id === x.id)!.art, "h-full w-full")}
                 </button>
               ))}
-              <div className="grid h-12 w-12 place-items-center rounded-2xl border-4 border-dashed border-grape bg-grape-soft text-3xl font-bold text-grape sm:h-20 sm:w-20">?</div>
+              <div className="grid h-12 w-12 place-items-center rounded-2xl border-4 border-dashed border-grape bg-grape-soft text-3xl font-bold text-grape-deep sm:h-20 sm:w-20">?</div>
             </div>
           ),
           cols: 2,
@@ -460,7 +460,7 @@ function SizeOrder() {
             <div className="flex items-end gap-2 rounded-[2rem] bg-white/80 p-3 shadow-pop sm:gap-4">
               {sizes.map((s, k) => (
                 <div key={k} className={`grid h-24 w-24 place-items-center rounded-2xl sm:h-28 sm:w-28 ${k === missing ? "border-4 border-dashed border-grape bg-grape-soft" : "bg-white"}`}>
-                  {k === missing ? <span className="text-4xl font-bold text-grape">?</span> : art(id, s)}
+                  {k === missing ? <span className="text-4xl font-bold text-grape-deep">?</span> : art(id, s)}
                 </div>
               ))}
             </div>

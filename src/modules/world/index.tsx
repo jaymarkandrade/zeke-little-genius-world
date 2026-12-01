@@ -274,7 +274,7 @@ function GuessInstrument() {
           answer: t.id,
           praise: [`Yes! The ${t.name} goes ${t.says}`],
           stage: (
-            <button type="button" onClick={() => void play()} ref={(el) => { if (el && el.dataset.k !== t.id + i) { el.dataset.k = t.id + i; setTimeout(() => void play(), 2200); } }} className="relative grid h-24 w-24 place-items-center rounded-full bg-grape text-white shadow-pop" aria-label="Play the sound again" data-testid="listen">
+            <button type="button" onClick={() => void play()} ref={(el) => { if (el && el.dataset.k !== t.id + i) { el.dataset.k = t.id + i; setTimeout(() => void play(), 2200); } }} className="relative grid h-24 w-24 place-items-center rounded-full bg-grape-deep text-white shadow-pop" aria-label="Play the sound again" data-testid="listen">
               <span className="absolute inset-0 rounded-full bg-grape/60" style={{ animation: "pulse-ring 1.8s ease-out infinite" }} />
               <Volume2 className="relative h-12 w-12" />
             </button>

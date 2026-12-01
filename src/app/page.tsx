@@ -13,6 +13,7 @@ import { say, sfx, useNarration } from "@/services/audio/audio-manager";
 import { useProgress, today } from "@/services/progress";
 import { useSettings } from "@/services/settings";
 import { dailyPlan } from "@/services/daily";
+import { OfflineBadge } from "@/components/layout/OfflineBadge";
 
 export default function Home() {
   const router = useRouter();
@@ -56,7 +57,7 @@ export default function Home() {
           </button>
           <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
             <motion.h1 initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-              Hello, <span className="text-coral">Zeke!</span>
+              Hello, <span className="text-coral-deep">Zeke!</span>
             </motion.h1>
             <p className="text-xl font-semibold text-ink-soft sm:text-2xl">{WELCOMES[greet === 0 ? 1 : greet]}</p>
             <div className="mt-1 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -66,14 +67,14 @@ export default function Home() {
                 whileTap={{ scale: 0.94 }}
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
-                className="flex min-h-20 items-center gap-3 rounded-[2rem] bg-mint px-8 text-3xl font-bold text-white shadow-pop sm:px-10 sm:text-4xl"
+                className="flex min-h-20 items-center gap-3 rounded-[2rem] bg-mint-deep px-8 text-3xl font-bold text-white shadow-pop sm:px-10 sm:text-4xl"
                 data-testid="play-button"
               >
                 <Play className="h-9 w-9 fill-white" /> PLAY
               </motion.button>
               {mounted && last && (
                 <Link href={last.href} onClick={() => sfx("whoosh")} className="flex min-h-20 items-center gap-2 rounded-[2rem] bg-white px-5 text-lg font-bold shadow-pop sm:text-xl">
-                  <ArrowRight className="h-6 w-6 text-grape" />
+                  <ArrowRight className="h-6 w-6 text-grape-deep" />
                   <span>
                     <span className="block text-sm font-semibold text-ink-soft">Continue</span>
                     {last.title}
@@ -90,9 +91,9 @@ export default function Home() {
         <section aria-labelledby="today-h" className="rounded-[2rem] bg-white/70 p-4 shadow-pop-sm sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 id="today-h" className="flex items-center gap-2 text-2xl font-bold sm:text-3xl">
-              <Map className="h-7 w-7 text-sky" /> Today&apos;s Adventure
+              <Map className="h-7 w-7 text-sky-deep" /> Today&apos;s Adventure
             </h2>
-            <Link href="/today/" className="rounded-full bg-sky px-4 py-2 text-lg font-bold text-white shadow-pop-sm">
+            <Link href="/today/" className="rounded-full bg-sky-deep px-4 py-2 text-lg font-bold text-white shadow-pop-sm">
               {doneCount}/{plan.length} ★
             </Link>
           </div>
@@ -101,7 +102,7 @@ export default function Home() {
               const done = doneToday.includes(s.id);
               return (
                 <li key={s.id} className="shrink-0">
-                  <Link href={s.href} className={`relative flex w-24 flex-col items-center gap-1 rounded-3xl p-2 text-center text-sm font-bold shadow-pop-sm sm:w-28 ${done ? "opacity-70" : ""}`} style={{ background: s.bg }} aria-label={`Step ${i + 1}: ${s.title}${done ? ", done" : ""}`}>
+                  <Link href={s.href} className={`relative flex w-24 flex-col items-center gap-1 rounded-3xl p-2 text-center text-sm font-bold shadow-pop-sm sm:w-28 ${done ? "opacity-70" : ""}`} style={{ background: s.bg }}>
                     <Art id={s.art} className="h-14 w-14 sm:h-16 sm:w-16" />
                     <span className="leading-tight">{s.title}</span>
                     {done && <span className="absolute -right-1 -top-1 grid h-8 w-8 place-items-center rounded-full bg-sun text-lg shadow-pop-sm">★</span>}
@@ -124,6 +125,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <OfflineBadge />
     </div>
   );
 }
