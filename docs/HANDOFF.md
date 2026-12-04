@@ -94,6 +94,17 @@ Possible next steps: prerecorded voice clips (Piper TTS) so the voice is the sam
   WebKit can't store Blob objects → `idb.ts` stores blobs as bytes; three pages overflowed horizontally on iPhone.
 - Deploy: `vercel.json` and `public/_headers` with a strict CSP (verified by `node scripts/csp-check.mjs`).
 
+### Teacher voice (parent's cloned voice) — in progress
+- Workspace `../zeke-voice/` (outside the repo): the parent's sample, Chatterbox (MIT, CPU) in a local venv,
+  `generate.py` (resumable, most-important first), `make-voice.ps1` to start/resume, `README.md`.
+- App side: `speech-key.ts splitSentences()` — clips are made per sentence and the app stitches them
+  (`audio-manager.ts speakOne`), so shared sentences are reused. Order: parent recording → whole-line clip →
+  stitched sentence clips → device voice. Animal/vehicle/nature/instrument sounds never go through this path.
+- Line list: `scripts/collect-lines.mjs` (bot plays every game on the production build and records every
+  say() via the `__zekeSpoken` hook) → `scripts/voice-sentences.mjs` → `voice-sentences.json` (1,716 sentences).
+- Clips go to `public/audio/voice/<key>.mp3` + `manifest.json`; they are precached for offline after the next build.
+- `tests/voice.spec.ts` checks clips play and the real animal sound still plays.
+
 ## Tools
 - `node scripts/shoot.mjs "<path>" out.png [w] [h]` — screenshot the dev server (installed Chrome).
 - `node --experimental-strip-types scripts/smoke.mjs [category…]` — open every activity, report runtime errors,

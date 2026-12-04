@@ -13,3 +13,12 @@ export function speechKey(text: string): string {
   const slug = norm.replace(/ /g, "-").slice(0, 40).replace(/-+$/, "");
   return `${slug || "x"}-${h.toString(36)}`;
 }
+
+/** Split a spoken line into sentences (kept with their ending punctuation).
+ *  Shared by the app and the clip generator so both agree on the pieces. */
+export function splitSentences(text: string): string[] {
+  // Protect initials like "G." / "B." so "Charmaine G. Andrade" stays one piece.
+  const safe = text.replace(/\b([A-Z])\.(?=\s+[A-Z])/g, "$1\u0000");
+  const out = safe.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) ?? [safe];
+  return out.map((s) => s.replace(/\u0000/g, ".").trim()).filter(Boolean);
+}

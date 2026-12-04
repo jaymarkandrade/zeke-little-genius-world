@@ -9,7 +9,7 @@ import { createStore, useStore } from "@/utils/store";
 import { settingsStore } from "@/services/settings";
 import { SFX, type SfxName } from "./sfx";
 import { MusicLoop } from "./music";
-import { speechKey } from "./speech-key";
+import { speechKey, splitSentences } from "./speech-key";
 import { getRecording } from "./recordings";
 
 export interface NarrationState {
@@ -177,6 +177,9 @@ class AudioManager {
    */
   async say(lines: string | string[], opts: { onLine?: (i: number) => void; gap?: number } = {}): Promise<boolean> {
     const list = (Array.isArray(lines) ? lines : [lines]).filter(Boolean);
+    // Line collector for generating voice clips (only active when a test sets this hook).
+    const hook = (globalThis as { __zekeSpoken?: (t: string) => void }).__zekeSpoken;
+    if (hook) list.forEach(hook);
     const my = ++this.token;
     this.haltCurrent();
     if (!this.unlocked || !list.length) return false;
@@ -218,6 +221,16 @@ class AudioManager {
     if (my !== this.token) return;
     if (this.clipKeys?.has(key)) {
       if (await this.playUrl(`/audio/voice/${key}.mp3`, my)) return;
+    }
+    // Voice clips are generated per sentence so common sentences ("Super job, Zeke!") are
+    // shared by many lines. Play them in order; only if every sentence has a clip.
+    const parts = splitSentences(text);
+    if (parts.length > 1 && this.clipKeys && parts.every((p) => this.clipKeys!.has(speechKey(p)))) {
+      for (const p of parts) {
+        if (my !== this.token) return;
+        if (!(await this.playUrl(`/audio/voice/${speechKey(p)}.mp3`, my))) return this.webSpeech(text, my);
+      }
+      return;
     }
     await this.webSpeech(text, my);
   }

@@ -52,6 +52,7 @@ export default defineConfig({
     // WebKit = Safari's engine (closest available stand-in for iPhone/iPad Safari on Windows)
     { name: "webkit-ipad", testMatch: /(interactions|phase2|phase3)\.spec\.ts/, timeout: 120_000, use: { ...devices["iPad (gen 7)"], reducedMotion: "reduce" as const } },
     { name: "webkit-iphone", testMatch: /(interactions|layout)\.spec\.ts/, timeout: 120_000, use: { ...devices["iPhone 13"], reducedMotion: "reduce" as const } },
+    { name: "voice", testMatch: /voice\.spec\.ts/, use: { ...CHROME, viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" as const } },
     { name: "content", testMatch: /content\.spec\.ts/, use: { ...CHROME } },
   ],
 });
