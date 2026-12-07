@@ -95,6 +95,7 @@ Possible next steps: prerecorded voice clips (Piper TTS) so the voice is the sam
 - Deploy: `vercel.json` and `public/_headers` with a strict CSP (verified by `node scripts/csp-check.mjs`).
 
 ### Teacher voice (parent's cloned voice) — in progress
+- **Current status, resume command and remaining TODO: `../zeke-voice/STATUS.md` (read it first).**
 - Workspace `../zeke-voice/` (outside the repo): the parent's sample, Chatterbox (MIT, CPU) in a local venv,
   `generate.py` (resumable, most-important first), `make-voice.ps1` to start/resume, `README.md`.
 - App side: `speech-key.ts splitSentences()` — clips are made per sentence and the app stitches them
