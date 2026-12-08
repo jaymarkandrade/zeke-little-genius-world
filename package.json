@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "node scripts/credits-json.mjs && next build && node scripts/build-precache.mjs",
-    "start": "npx --yes serve out -l 3000",
+    "start": "node scripts/serve-out.mjs 3000",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test --workers=2",
+    "find-unused": "node scripts/find-unused.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.0",

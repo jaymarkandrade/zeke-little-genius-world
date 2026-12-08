@@ -29,5 +29,5 @@ export const COUNTABLES = [
   { art: "strawberry", one: "strawberry", many: "strawberries" },
 ];
 
-export const NUMBER_COLORS = ["#ff4d5e", "#ff9a1f", "#f2b705", "#2fc99a", "#3fb8f5", "#9468f5", "#ff7eb6"];
+const NUMBER_COLORS = ["#ff4d5e", "#ff9a1f", "#f2b705", "#2fc99a", "#3fb8f5", "#9468f5", "#ff7eb6"];
 export const numberColor = (n: number) => NUMBER_COLORS[(n - 1 + NUMBER_COLORS.length) % NUMBER_COLORS.length];

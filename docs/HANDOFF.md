@@ -1,6 +1,8 @@
 # HANDOFF — read this first
 
-Status as of 2026-12-01: **All 6 phases built.** The plan in `PLAN.md` is complete. See README for running, deploying and the parent guide.
+For the current status, how-tos and change history see [../TRACKER.md](../TRACKER.md). This file has the deeper technical notes.
+
+Status as of 2026-12-08: **All 6 phases built, teacher voice done.** The plan in `PLAN.md` is complete. See README for running, deploying and the parent guide.
 Possible next steps: prerecorded voice clips (Piper TTS) so the voice is the same on every device; real-device testing on an iPad/iPhone and an Android tablet; deploy to Vercel.
 
 ## How to run

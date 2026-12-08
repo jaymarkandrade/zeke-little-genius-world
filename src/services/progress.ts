@@ -123,11 +123,6 @@ export function markExplored(category: string, itemId: string) {
   checkBadges();
 }
 
-export function addStars(n = 1) {
-  progressStore.set((p) => ({ ...p, stars: p.stars + n }));
-  checkBadges();
-}
-
 export function recordAnswer(activityKey: string, correct: boolean) {
   progressStore.set((p) => {
     const a = p.activities[activityKey] ?? { plays: 0, completions: 0, correct: 0, tries: 0, lastAt: 0 };

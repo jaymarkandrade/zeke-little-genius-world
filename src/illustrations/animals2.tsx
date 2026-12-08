@@ -202,24 +202,6 @@ const spiral = (() => {
   return pts.join(" ");
 })();
 
-export const snail = ({ color = "#f59e5b" }: ArtProps) => (
-  <g>
-    <path d="M26 46 L18 24 M34 44 L38 22" {...line} />
-    <path d="M8 88 Q8 66 20 54 Q24 40 34 42 Q42 48 40 64 L84 74 Q96 80 92 88 Z" fill="#cde8a0" {...line} />
-    <circle cx="18" cy="22" r="5" fill="#cde8a0" {...line} />
-    <circle cx="38" cy="20" r="5" fill="#cde8a0" {...line} />
-    <circle cx="17.5" cy="22" r="2.4" fill={INK} />
-    <circle cx="37.5" cy="20" r="2.4" fill={INK} />
-    <circle cx="62" cy="54" r="27" fill={color} {...line} />
-    <path d={spiral} fill="none" stroke="#b85c24" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <ellipse cx="50" cy="38" rx="6" ry="3.5" fill="#fff" opacity="0.6" transform="rotate(-30 50 38)" />
-    <Cheeks x1={23} x2={23} y={64} r={3.2} />
-    <Smile cx={28} y={57} w={7} />
-  </g>
-);
-
-/* ------------------------------------------------------------- reptiles */
-
 export const turtle = ({ color = "#5fb85a" }: ArtProps) => (
   <g>
     <ellipse cx="32" cy="80" rx="8" ry="10" fill="#b6e07a" {...line} />
@@ -234,22 +216,6 @@ export const turtle = ({ color = "#5fb85a" }: ArtProps) => (
     <Eyes x1={13} x2={13} y={50} r={3.6} />
     <Cheeks x1={21} x2={21} y={58} r={3} />
     <path d="M6 58 Q10 62 15 59" fill="none" {...thin} />
-  </g>
-);
-
-export const crocodile = ({ color = "#5fae4e" }: ArtProps) => (
-  <g>
-    <path d="M40 66 L38 84 L50 84 L50 66 Z M64 66 L64 84 L76 84 L74 66 Z" fill={color} {...line} />
-    <path d="M30 52 Q52 38 76 48 Q88 54 96 46 Q94 66 76 70 L34 72 Z" fill={color} {...line} />
-    <path d="M46 45 l4 -7 l4 5 M58 43 l4 -7 l4 6 M70 46 l4 -6 l4 6" fill={color} {...thin} />
-    <path d="M44 58 Q60 64 76 58" fill="none" stroke="#3f8f3e" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M8 64 L44 62 Q46 74 34 74 L14 72 Q6 70 8 64 Z" fill="#b6e07a" {...line} />
-    <path d="M4 56 Q4 46 14 46 L28 42 Q34 32 44 38 Q48 48 46 60 L8 62 Q4 62 4 56 Z" fill={color} {...line} />
-    <path d="M12 61 l2.5 4 l2.5 -4 Z M21 61 l2.5 4 l2.5 -4 Z M30 61 l2.5 4 l2.5 -4 Z" fill="#fff" {...thin} strokeWidth={1.5} />
-    <circle cx="36" cy="38" r="8" fill={color} {...line} />
-    <Eyes x1={36} x2={36} y={38} r={3.6} />
-    <circle cx="9" cy="49" r="1.8" fill={INK} />
-    <Cheeks x1={30} x2={30} y={53} r={3} />
   </g>
 );
 
@@ -290,22 +256,6 @@ export const hippo = ({ color = "#b79ac9" }: ArtProps) => (
   </g>
 );
 
-export const rhino = ({ color = "#a9b0ba" }: ArtProps) => (
-  <g>
-    <path d="M42 70 h11 v18 h-11 Z M74 70 h11 v18 h-11 Z" fill={color} {...line} />
-    <path d="M91 54 Q99 60 94 68" fill="none" {...line} />
-    <ellipse cx="62" cy="58" rx="31" ry="22" fill={color} {...line} />
-    <ellipse cx="44" cy="38" rx="4.5" ry="8" fill={color} {...line} transform="rotate(25 44 38)" />
-    <path d="M44 42 Q30 38 18 48 Q6 56 8 66 Q12 76 26 74 L48 70 Z" fill={color} {...line} />
-    <path d="M10 56 Q2 36 8 22 Q14 40 26 48 Z" fill="#f2ead8" {...line} />
-    <path d="M26 48 L28 36 L35 46 Z" fill="#f2ead8" {...line} />
-    <Eyes x1={34} x2={34} y={54} r={3.4} />
-    <circle cx="12" cy="62" r="1.8" fill={INK} />
-    <path d="M12 69 Q17 72 22 69" fill="none" {...thin} />
-    <Cheeks x1={28} x2={28} y={64} r={3.4} />
-  </g>
-);
-
 export const kangaroo = ({ color = "#c98a55" }: ArtProps) => (
   <g>
     <path d="M62 74 Q88 76 96 92 Q80 94 58 86 Z" fill={color} {...line} />
@@ -320,21 +270,6 @@ export const kangaroo = ({ color = "#c98a55" }: ArtProps) => (
     <Eyes x1={32} x2={32} y={27} r={3.2} />
     <circle cx="13" cy="32" r="2.4" fill={INK} />
     <Cheeks x1={30} x2={30} y={35} r={3} />
-  </g>
-);
-
-export const koala = ({ color = "#9aa3ad" }: ArtProps) => (
-  <g>
-    <circle cx="20" cy="34" r="17" fill={color} {...line} />
-    <circle cx="80" cy="34" r="17" fill={color} {...line} />
-    <circle cx="21" cy="36" r="10" fill="#f4f0f4" />
-    <circle cx="79" cy="36" r="10" fill="#f4f0f4" />
-    <ellipse cx="50" cy="56" rx="30" ry="28" fill={color} {...line} />
-    <Eyes x1={36} x2={64} y={50} r={3.4} />
-    <ellipse cx="50" cy="61" rx="8" ry="11" fill={INK} />
-    <ellipse cx="47.5" cy="56" rx="2" ry="3" fill="#fff" opacity="0.5" />
-    <Cheeks x1={29} x2={71} y={64} />
-    <Smile cx={50} y={76} w={6} />
   </g>
 );
 
@@ -354,27 +289,6 @@ export const panda = ({ color = "#ffffff" }: ArtProps) => (
     <Cheeks x1={29} x2={71} y={66} />
   </g>
 );
-
-export const polarBear = ({ color = "#f7f9fc" }: ArtProps) => (
-  <g>
-    <path d="M6 80 L94 80 L88 94 L12 94 Z" fill="#cdeeff" {...line} />
-    <path d="M20 86 L34 86 M60 88 L76 88" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-    <circle cx="26" cy="26" r="9" fill={color} {...line} />
-    <circle cx="74" cy="26" r="9" fill={color} {...line} />
-    <circle cx="26" cy="26" r="4" fill="#dfe3ec" />
-    <circle cx="74" cy="26" r="4" fill="#dfe3ec" />
-    <ellipse cx="50" cy="50" rx="30" ry="27" fill={color} {...line} />
-    <ellipse cx="50" cy="62" rx="14" ry="11" fill="#e9eef5" {...thin} />
-    <ellipse cx="50" cy="57" rx="5" ry="3.5" fill={INK} />
-    <path d="M50 60 L50 64 M45 65 Q50 69 55 65" fill="none" {...thin} />
-    <Eyes x1={39} x2={61} y={45} r={3.4} />
-    <Cheeks x1={30} x2={70} y={57} />
-    <ellipse cx="32" cy="80" rx="10" ry="7" fill={color} {...line} />
-    <ellipse cx="68" cy="80" rx="10" ry="7" fill={color} {...line} />
-  </g>
-);
-
-/* -------------------------------------------------------------- sea */
 
 export const octopus = ({ color = "#9b7bf0" }: ArtProps) => {
   const arms = [
@@ -413,21 +327,6 @@ export const crab = ({ color = "#ff6b4a" }: ArtProps) => (
     <Eyes x1={40} x2={60} y={29} r={3.2} />
     <Cheeks x1={33} x2={67} y={66} />
     <Smile cx={50} y={64} w={10} />
-  </g>
-);
-
-export const shark = ({ color = "#8aa4bf" }: ArtProps) => (
-  <g>
-    <path d="M80 50 L96 26 L91 50 L96 74 Z" fill={color} {...line} />
-    <path d="M44 32 L58 8 L66 33 Z" fill={color} {...line} />
-    <path d="M4 54 Q14 30 50 30 Q76 30 88 50 Q76 70 50 70 Q14 70 4 54 Z" fill={color} {...line} />
-    <path d="M9 59 Q40 72 82 56 Q70 69 50 69 Q22 69 9 59 Z" fill="#eef4fb" />
-    <path d="M44 42 Q41 50 44 56 M50 42 Q47 50 50 56 M56 43 Q53 50 56 55" fill="none" {...thin} />
-    <path d="M42 64 L36 82 L56 66 Z" fill={color} {...line} />
-    <Eyes x1={22} x2={22} y={45} r={3.8} />
-    <path d="M9 56 Q22 64 34 58" fill="none" {...thin} />
-    <path d="M13 58.5 L15.5 62.5 L18 60.5 Z M20 61 L22.5 64.5 L25 61.5 Z M27 61 L29.5 63.5 L31.5 59.5 Z" fill="#fff" {...thin} strokeWidth={1.2} />
-    <Cheeks x1={30} x2={30} y={52} r={3} />
   </g>
 );
 

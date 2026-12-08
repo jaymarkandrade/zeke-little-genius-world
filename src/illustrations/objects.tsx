@@ -304,20 +304,6 @@ export const coal = ({ color = "#3a3a44" }: ArtProps) => (
   </g>
 );
 
-export const pandaFace = ({ color = "#ffffff" }: ArtProps) => (
-  <g>
-    <circle cx="24" cy="26" r="12" fill={INK} />
-    <circle cx="76" cy="26" r="12" fill={INK} />
-    <circle cx="50" cy="54" r="34" fill={color} {...line} />
-    <ellipse cx="38" cy="50" rx="8" ry="10" fill={INK} transform="rotate(-20 38 50)" />
-    <ellipse cx="62" cy="50" rx="8" ry="10" fill={INK} transform="rotate(20 62 50)" />
-    <circle cx="39" cy="49" r="2.6" fill="#fff" />
-    <circle cx="61" cy="49" r="2.6" fill="#fff" />
-    <ellipse cx="50" cy="64" rx="5" ry="3.5" fill={INK} />
-    <Smile cx={50} y={70} w={8} />
-  </g>
-);
-
 export const elephantGray = ({ color = "#9aa3b2" }: ArtProps) => (
   <g>
     <ellipse cx="22" cy="46" rx="16" ry="20" fill={color} {...line} />

@@ -61,4 +61,3 @@ export const FOODS: Food[] = [
 
 export const FRUITS = FOODS.filter((f) => f.kind === "fruit");
 export const VEGETABLES = FOODS.filter((f) => f.kind === "vegetable");
-export const foodBy = (id: string) => FOODS.find((f) => f.id === id)!;

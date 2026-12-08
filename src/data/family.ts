@@ -13,8 +13,6 @@ export const FAMILY = {
   papa: { call: "Papa", full: "Jay Mark B. Andrade", first: "Jay Mark" },
 } as const;
 
-export const APP_NAME = "Zeke's Little Genius World";
-
 export const WELCOMES = [
   "Hello, Zeke!",
   "Welcome to your Little Genius World!",

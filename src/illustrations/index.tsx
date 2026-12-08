@@ -47,7 +47,3 @@ function Missing() {
     </g>
   );
 }
-
-export function hasArt(id: string) {
-  return id in ART;
-}

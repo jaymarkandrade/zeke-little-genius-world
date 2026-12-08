@@ -5,6 +5,8 @@ A personal, offline-capable learning world for Zeke (Akio Yzekiel G. Andrade), w
 senses, fruits, vegetables and healthy food, 76 vehicles (including Philippine rides), everyday things, nature and
 weather, music, his own name, his family (Mama & Papa), memory, puzzles, matching and patterns.
 
+**Changing the site later? Start with [TRACKER.md](TRACKER.md)** (where things live, how-tos, change history).
+
 Everything is stored on the device. There are no accounts, ads, analytics, external links or third-party calls.
 
 ## Run it (Windows PowerShell)

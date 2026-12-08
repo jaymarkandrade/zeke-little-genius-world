@@ -71,7 +71,6 @@ export const INSIDE = ["brain", "heart", "lungs", "stomach", "bones", "muscles"]
 
 /** "These are your EYES!" / "This is your NOSE!" */
 export const thisIs = (p: BodyPart) => `${p.plural ? "These are" : "This is"} your ${p.name.toUpperCase()}!`;
-export const findYour = (p: BodyPart) => `Zeke, can you find the ${p.name}?`;
 
 export const SENSES = [
   { id: "sight", name: "See", organ: "eyes", art: "eyeIcon", verb: "see", q: "what do we use to see?" },

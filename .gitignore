@@ -1,14 +1,23 @@
+# dependencies & build output
 node_modules/
 .next/
 out/
+next-env.d.ts
+*.tsbuildinfo
+
+# test output & local browsers
 test-results/
 playwright-report/
-*.tsbuildinfo
-next-env.d.ts
 .browsers/
 .shots/
+
+# voice-generation working files (regenerable)
 voice-lines.json
 voice-sentences.json
-collect.log
-voice-pilot.json
 voice-sentences.before.json
+voice-pilot.json
+collect.log
+full.log
+
+# editor / local tools
+.claude/

@@ -54,7 +54,6 @@ export const ANIMALS: Animal[] = [
   { id: "butterfly", name: "Butterfly", art: "butterfly", says: "Flutter flutter!", fact: "Butterflies have beautiful wings.", habitat: "sky", baby: { name: "caterpillar", art: "caterpillar" } },
 ];
 
-export const animalBy = (id: string) => ANIMALS.find((a) => a.id === id)!;
 export const WITH_SOUND = ANIMALS.filter((a) => a.sound);
 export const HABITATS: { id: Habitat; name: string; art: string; color: string }[] = [
   { id: "farm", name: "Farm", art: "house", color: "#c98a3a" },
