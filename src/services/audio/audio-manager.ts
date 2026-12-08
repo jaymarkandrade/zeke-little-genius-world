@@ -117,7 +117,9 @@ class AudioManager {
       if (v) return v;
     }
     const en = all.filter((v) => v.lang?.toLowerCase().startsWith("en"));
-    const prefs = [/aria/i, /jenny/i, /ana/i, /samantha/i, /karen/i, /natural/i, /google us english/i, /zira/i, /female/i];
+    // The teacher voice is the parent's (a man's) cloned voice; when a line has no clip, fall back to
+    // a male device voice so the voice doesn't suddenly switch to a woman's.
+    const prefs = [/guy/i, /andrew/i, /brian/i, /christopher/i, /eric/i, /davis/i, /david/i, /mark/i, /daniel/i, /alex/i, /fred/i, /male/i, /google uk english male/i];
     for (const p of prefs) {
       const v = en.find((x) => p.test(x.name));
       if (v) return v;
@@ -220,7 +222,7 @@ class AudioManager {
     await this.loadClipKeys();
     if (my !== this.token) return;
     if (this.clipKeys?.has(key)) {
-      if (await this.playUrl(`/audio/voice/${key}.mp3`, my)) return;
+      if (await this.playUrl(`/audio/voice/${key}.mp3`, my, true)) return;
     }
     // Voice clips are generated per sentence so common sentences ("Super job, Zeke!") are
     // shared by many lines. Play them in order; only if every sentence has a clip.
@@ -228,19 +230,20 @@ class AudioManager {
     if (parts.length > 1 && this.clipKeys && parts.every((p) => this.clipKeys!.has(speechKey(p)))) {
       for (const p of parts) {
         if (my !== this.token) return;
-        if (!(await this.playUrl(`/audio/voice/${speechKey(p)}.mp3`, my))) return this.webSpeech(text, my);
+        if (!(await this.playUrl(`/audio/voice/${speechKey(p)}.mp3`, my, true))) return this.webSpeech(text, my);
       }
       return;
     }
     await this.webSpeech(text, my);
   }
 
-  private playUrl(url: string, my: number): Promise<boolean> {
+  private playUrl(url: string, my: number, natural = false): Promise<boolean> {
     return new Promise((resolve) => {
       const el = new Audio(url);
       const s = settingsStore.get();
       el.volume = (s.soundOn ? s.masterVolume : 0) * s.voiceVolume;
-      el.playbackRate = Math.min(1.2, Math.max(0.75, s.speechRate / 0.9));
+      // Generated voice clips play at their natural speed so they sound exactly like the parent.
+      el.playbackRate = natural ? 1 : Math.min(1.2, Math.max(0.75, s.speechRate / 0.9));
       this.currentEl = el;
       const done = (ok: boolean) => {
         el.onended = el.onerror = null;
