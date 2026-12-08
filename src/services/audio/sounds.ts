@@ -3,6 +3,7 @@
 // Files live in public/audio/<group>/<id>.mp3 and are listed in public/audio/sounds.json.
 // Each sound has a synthesized fallback so a missing file is never silent.
 
+import { asset } from "@/utils/base";
 import { audio } from "./audio-manager";
 import { settingsStore } from "@/services/settings";
 import { playAnimalSound } from "./creature-sounds";
@@ -16,7 +17,7 @@ let current: HTMLAudioElement | null = null;
 
 function load() {
   if (available) return Promise.resolve();
-  loading ??= fetch("/audio/sounds.json")
+  loading ??= fetch(asset("/audio/sounds.json"))
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
     .then((j: Partial<Record<SoundGroup, string[]>>) => {
@@ -44,7 +45,7 @@ export async function playSound(group: SoundGroup, id: string, fallback?: () => 
   await load();
   stopSound();
   if (available?.[group].has(id)) {
-    const el = new Audio(`/audio/${group}/${id}.mp3`);
+    const el = new Audio(asset(`/audio/${group}/${id}.mp3`));
     el.volume = Math.min(1, s.masterVolume * s.sfxVolume * 1.3);
     current = el;
     const ok = await new Promise<boolean>((res) => {

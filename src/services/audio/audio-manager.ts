@@ -5,6 +5,7 @@
 //  - Nothing plays until the first user gesture unlocks audio (autoplay rules).
 //  - Narration fallback chain: parent recording → prerecorded clip → Web Speech → silent.
 
+import { asset } from "@/utils/base";
 import { createStore, useStore } from "@/utils/store";
 import { settingsStore } from "@/services/settings";
 import { SFX, type SfxName } from "./sfx";
@@ -129,7 +130,7 @@ class AudioManager {
 
   private loadClipKeys() {
     if (this.clipKeys || this.clipKeysLoading) return this.clipKeysLoading ?? Promise.resolve();
-    this.clipKeysLoading = fetch("/audio/voice/manifest.json")
+    this.clipKeysLoading = fetch(asset("/audio/voice/manifest.json"))
       .then((r) => (r.ok ? r.json() : []))
       .then((keys: string[]) => {
         this.clipKeys = new Set(keys);
@@ -222,7 +223,7 @@ class AudioManager {
     await this.loadClipKeys();
     if (my !== this.token) return;
     if (this.clipKeys?.has(key)) {
-      if (await this.playUrl(`/audio/voice/${key}.mp3`, my, true)) return;
+      if (await this.playUrl(asset(`/audio/voice/${key}.mp3`), my, true)) return;
     }
     // Voice clips are generated per sentence so common sentences ("Super job, Zeke!") are
     // shared by many lines. Play them in order; only if every sentence has a clip.
@@ -230,7 +231,7 @@ class AudioManager {
     if (parts.length > 1 && this.clipKeys && parts.every((p) => this.clipKeys!.has(speechKey(p)))) {
       for (const p of parts) {
         if (my !== this.token) return;
-        if (!(await this.playUrl(`/audio/voice/${speechKey(p)}.mp3`, my, true))) return this.webSpeech(text, my);
+        if (!(await this.playUrl(asset(`/audio/voice/${speechKey(p)}.mp3`), my, true))) return this.webSpeech(text, my);
       }
       return;
     }

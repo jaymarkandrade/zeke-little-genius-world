@@ -21,10 +21,10 @@ async function manifest(): Promise<string[]> {
   // prefer the cached copy so this also works offline
   const name = await cacheName();
   if (name) {
-    const hit = await (await caches.open(name)).match("/precache.json");
+    const hit = await (await caches.open(name)).match(asset("/precache.json"));
     if (hit) return hit.json();
   }
-  const r = await fetch("/precache.json", { cache: "no-store" });
+  const r = await fetch(asset("/precache.json"), { cache: "no-store" });
   return r.ok ? r.json() : [];
 }
 
@@ -55,7 +55,7 @@ export async function checkOffline(): Promise<OfflineStatus> {
 export async function downloadEverything(onProgress?: (done: number, total: number) => void): Promise<OfflineStatus> {
   if ("serviceWorker" in navigator) {
     try {
-      await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register(asset("/sw.js"));
       await navigator.serviceWorker.ready;
     } catch {
       /* fall through: we can still fill the cache directly */
@@ -78,3 +78,4 @@ export async function downloadEverything(onProgress?: (done: number, total: numb
   st = await checkOffline();
   return st;
 }
+import { asset } from "@/utils/base";

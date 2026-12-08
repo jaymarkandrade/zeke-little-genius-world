@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/utils/base";
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { initSettings, useSettings } from "@/services/settings";
@@ -19,7 +20,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", unlock, { capture: true });
     // Register the offline service worker in production builds.
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register(asset("/sw.js")).catch(() => {});
     }
     return () => {
       window.removeEventListener("pointerdown", unlock, { capture: true });

@@ -5,13 +5,15 @@
  */
 const VERSION = "__BUILD_ID__";
 const CACHE = `zeke-${VERSION}`;
+// "/" normally, "/zeke-little-genius-world/" on GitHub Pages.
+const BASE = new URL(self.registration.scope).pathname;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      const res = await fetch("/precache.json", { cache: "no-store" });
-      const files = res.ok ? await res.json() : ["/"];
+      const res = await fetch(BASE + "precache.json", { cache: "no-store" });
+      const files = res.ok ? await res.json() : [BASE];
       // add in small batches so one failure doesn't abort everything
       for (let i = 0; i < files.length; i += 20) {
         await Promise.all(files.slice(i, i + 20).map((f) => cache.add(new Request(f, { cache: "reload" })).catch(() => {})));
@@ -48,7 +50,7 @@ self.addEventListener("fetch", (event) => {
         } catch {
           const c = await caches.open(CACHE);
           const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
-          return (await c.match(req)) || (await c.match(path)) || (await c.match(path + "index.html")) || (await c.match("/")) || Response.error();
+          return (await c.match(req)) || (await c.match(path)) || (await c.match(path + "index.html")) || (await c.match(BASE)) || Response.error();
         }
       })(),
     );
@@ -60,7 +62,7 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const c = await caches.open(CACHE);
       // Next's route payloads (/x/index.txt?_rsc=…, /_next/…) are cached without the query string.
-      const ignoreSearch = url.pathname.startsWith("/_next/") || url.pathname.endsWith(".txt");
+      const ignoreSearch = url.pathname.startsWith(BASE + "_next/") || url.pathname.endsWith(".txt");
       const hit = await c.match(req, { ignoreSearch });
       if (hit) return hit;
       try {
@@ -80,7 +82,7 @@ self.addEventListener("message", async (event) => {
     const keys = await c.keys();
     let total = 0;
     try {
-      total = (await (await c.match("/precache.json"))?.json())?.length ?? 0;
+      total = (await (await c.match(BASE + "precache.json"))?.json())?.length ?? 0;
     } catch {}
     event.source?.postMessage({ type: "status", cached: keys.length, total, version: VERSION });
   }

@@ -9,6 +9,8 @@ import { readdirSync, statSync, writeFileSync, readFileSync, copyFileSync, exist
 import { join, relative, sep, dirname, basename } from "node:path";
 
 const OUT = "out";
+// Same sub-folder the site was built for (see next.config.ts), e.g. /zeke-little-genius-world
+const BASE = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 
 const all = [];
 (function walk(dir) {
@@ -43,15 +45,15 @@ const files = [];
   }
 })(OUT);
 const urls = files
-  .filter((f) => f !== "/sw.js" && f !== "/_headers")
+  .filter((f) => f !== "/sw.js" && f !== "/_headers" && f !== "/.nojekyll")
   .filter((f) => !/\/__next\.[^/]+\/.+/.test(f)) // nested originals (flat copies are cached instead)
   .map((f) => (f.endsWith("/index.html") ? f.slice(0, -"index.html".length) : f));
 if (!urls.includes("/precache.json")) urls.push("/precache.json");
-writeFileSync(join(OUT, "precache.json"), JSON.stringify(urls));
+writeFileSync(join(OUT, "precache.json"), JSON.stringify(urls.map((u) => BASE + u)));
 
 // 3. version stamp
 const version = Date.now().toString(36);
 const swPath = join(OUT, "sw.js");
 writeFileSync(swPath, readFileSync(swPath, "utf8").replace("__BUILD_ID__", version));
-console.log(`postbuild: flattened ${flattened} payloads, precache ${urls.length} files, version ${version}`);
+console.log(`postbuild${BASE ? " (" + BASE + ")" : ""}: flattened ${flattened} payloads, precache ${urls.length} files, version ${version}`);
 void dirname;

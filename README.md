@@ -28,6 +28,13 @@ npm start          # serves .\out at http://localhost:3000
 
 `out\` is a plain static site.
 
+- **GitHub Pages** (current host: https://jaymarkandrade.github.io/zeke-little-genius-world/): every push to `main`
+  runs `.github/workflows/pages.yml`, which builds with `BASE_PATH=/zeke-little-genius-world` (the site lives in a
+  sub-folder there) and publishes `out`. One-time setting: repo **Settings → Pages → Source: GitHub Actions**.
+  Test a sub-folder build locally: `$env:BASE_PATH="/zeke-little-genius-world"; npm run build; npm start`, then open
+  http://localhost:3000/zeke-little-genius-world/ (clear `BASE_PATH` afterwards; the tests expect a normal build).
+  GitHub Pages ignores `public/_headers`, so the strict security headers only apply on Vercel/Netlify/Cloudflare.
+
 - **Vercel**: `npx vercel --prod` from this folder (uses `vercel.json`: build `npm run build`, output `out`,
   security headers incl. a strict Content-Security-Policy). Or import the folder in the Vercel dashboard.
 - **Netlify / Cloudflare Pages**: build command `npm run build`, publish directory `out` (headers come from `public/_headers`).

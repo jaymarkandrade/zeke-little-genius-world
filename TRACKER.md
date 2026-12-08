@@ -10,15 +10,15 @@ time you change something.**
 
 | | |
 |---|---|
-| Status | Complete and tested. Ready to push to a **private** GitHub repo and host. |
+| Status | Complete and tested. Hosted on GitHub Pages (see Hosting). |
 | Content | 20 categories, ~130 games, parent dashboard, offline mode, install as an app |
 | Teacher voice | Papa's cloned voice: 2,077 clips in `public/audio/voice/` (31 MB) |
 | Real sounds | 57 recordings (animals, vehicles, nature, instruments), credits in `docs/AUDIO-CREDITS.md` |
 | Tests | ~1,550 checks, all passing (last full run 2026-12-08) |
-| Hosting | Static site (`out/`). Vercel config in `vercel.json`; Netlify/Cloudflare in `public/_headers` |
+| Hosting | **GitHub Pages**: https://jaymarkandrade.github.io/zeke-little-genius-world/ — built by `.github/workflows/pages.yml` on every push to `main`. Also works on Vercel (`vercel.json`) / Netlify (`public/_headers`) |
 
 **Privacy:** the repository contains the family's full names (`src/data/family.ts`) and Papa's cloned voice.
-Keep the repo **private** and only share the hosted link with family. Photos and recordings added in the
+The GitHub repo is currently **public** (needed for free GitHub Pages), so anyone with the link can see these. Only share the site link with family; make the repo private (paid GitHub plan, or move to Vercel) if that matters. Photos and recordings added in the
 Parents area are never in the repo — they stay on each device.
 
 ---
@@ -102,7 +102,11 @@ separately if you want to make new voice lines later.
 
 ### Publish a new version
 1. `npm test` (or at least the area you touched), then commit.
-2. `git push` → Vercel rebuilds automatically (if connected). Installed apps update on next open.
+2. `git push origin master:main` → GitHub builds and publishes in ~3 min (repo → Actions tab shows progress). Installed apps update on next open.
+
+### Files the app loads directly (sounds, json, sw.js)
+- Always wrap the path in `asset("/audio/...")` from `src/utils/base.ts`, otherwise it breaks on GitHub Pages
+  (the site lives under `/zeke-little-genius-world/` there). `<Link href>` and `router.push` handle it by themselves.
 
 ---
 
@@ -123,6 +127,7 @@ Newest first. One line per change: date — what changed — where.
 
 | Date | Change | Where |
 |---|---|---|
+| 2026-12-09 | GitHub Pages hosting: app works under a sub-folder (`BASE_PATH`), build-and-publish workflow, offline/voice/sounds verified under `/zeke-little-genius-world/` | `next.config.ts`, `src/utils/base.ts`, `public/sw.js`, `.github/workflows/pages.yml` |
 | 2026-12-08 | Cleanup before hosting: removed unused code (7 unused drawings, 8 unused helpers), editor config untracked, `npm start` no longer downloads a server, added `npm run find-unused`, this tracker | `src/`, `package.json`, `.gitignore`, `TRACKER.md` |
 | 2026-12-08 | Teacher voice finished: 2,077 clips in Papa's cloned voice; device voice fallback is male; clips play at natural speed | `public/audio/voice/`, `src/services/audio/audio-manager.ts` |
 | 2026-12-04 | Voice pipeline: per-sentence clips stitched by the app; bot that collects every spoken line | `src/services/audio/speech-key.ts`, `scripts/collect-lines.mjs`, `scripts/voice-sentences.mjs` |

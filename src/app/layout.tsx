@@ -3,14 +3,15 @@ import "@fontsource-variable/fredoka";
 import "@/styles/globals.css";
 import { AppProviders } from "@/components/layout/AppProviders";
 import { TopBar, BottomBar } from "@/components/layout/TopBar";
+import { asset } from "@/utils/base";
 
 export const metadata: Metadata = {
   title: "Zeke's Little Genius World",
   description: "A magical learning world made just for Zeke.",
-  manifest: "/manifest.webmanifest",
+  manifest: asset("/manifest.webmanifest"),
   applicationName: "Zeke's World",
   appleWebApp: { capable: true, title: "Zeke's World", statusBarStyle: "default" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: asset("/icons/icon-192.png"), apple: asset("/icons/apple-touch-icon.png") },
   robots: { index: false, follow: false },
 };
 
