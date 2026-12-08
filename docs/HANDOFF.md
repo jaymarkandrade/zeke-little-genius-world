@@ -94,8 +94,9 @@ Possible next steps: prerecorded voice clips (Piper TTS) so the voice is the sam
   WebKit can't store Blob objects → `idb.ts` stores blobs as bytes; three pages overflowed horizontally on iPhone.
 - Deploy: `vercel.json` and `public/_headers` with a strict CSP (verified by `node scripts/csp-check.mjs`).
 
-### Teacher voice (parent's cloned voice) — in progress
-- **Current status, resume command and remaining TODO: `../zeke-voice/STATUS.md` (read it first).**
+### Teacher voice (parent's cloned voice) — DONE 2026-12-08
+- 2,077 clips (31 MB) in `public/audio/voice/`, committed. Workspace notes and how to regenerate: `../zeke-voice/STATUS.md`.
+- Fallback for any line without a clip is a male device voice; clips play at natural speed (playbackRate 1).
 - Workspace `../zeke-voice/` (outside the repo): the parent's sample, Chatterbox (MIT, CPU) in a local venv,
   `generate.py` (resumable, most-important first), `make-voice.ps1` to start/resume, `README.md`.
 - App side: `speech-key.ts splitSentences()` — clips are made per sentence and the app stitches them

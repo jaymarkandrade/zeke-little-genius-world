@@ -61,7 +61,9 @@ Open it with the 🔒 button: press and hold 3 seconds, then answer the sum. It 
 
 ## Audio
 
-- **Voice:** the device's built-in voice (choose one in Settings), replaced automatically by your own recordings.
+- **Voice:** Leo speaks in Papa's own cloned voice (2,077 pre-made clips, made on this PC with the open-source
+  Chatterbox model; every clip carries its inaudible "AI-generated" watermark). Any recording made in the Parents
+  area replaces a clip; anything without a clip uses the device's male voice.
 - **Sounds:** 57 real recordings (animals, vehicles, nature, instruments) from Wikimedia Commons under
   public-domain / CC0 / CC BY / CC BY-SA licences, shown in-app under *Sound credits* and listed in
   `docs/AUDIO-CREDITS.md`. Every sound also has a built-in synthesized fallback.

@@ -21,7 +21,9 @@ export function watch(page: Page) {
   page.on("requestfailed", (r) => {
     const u = r.url();
     // Prefetches cancelled by navigation / page close are normal.
-    if (r.failure()?.errorText === "net::ERR_ABORTED" || r.failure()?.errorText === "NS_BINDING_ABORTED") return;
+    // (WebKit/Safari words it "Load request cancelled" — e.g. a voice clip stopped by the next tap.)
+    const err = r.failure()?.errorText ?? "";
+    if (err === "net::ERR_ABORTED" || err === "NS_BINDING_ABORTED" || /cancel/i.test(err)) return;
     if (!u.includes("favicon")) problems.push(`requestfailed: ${u} ${r.failure()?.errorText}`);
   });
   page.on("response", (r) => {
