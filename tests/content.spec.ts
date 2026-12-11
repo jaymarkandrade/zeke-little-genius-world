@@ -31,8 +31,11 @@ test("family names are spelled exactly", () => {
   expect(FAMILY.child.nickname).toBe("Zeke");
   expect(FAMILY.mama.full).toBe("Charmaine G. Andrade");
   expect(FAMILY.papa.full).toBe("Jay Mark B. Andrade");
+  // "Akio Yzekiel" is ONE first name (two words) - never call Yzekiel a middle name
+  expect(FAMILY.child.first).toBe("Akio Yzekiel");
   // no misspellings anywhere in source
   const src = files("src", [".ts", ".tsx"]).map((f) => readFileSync(f, "utf8")).join("\n");
+  expect(src).not.toMatch(/middle name/i);
   for (const bad of ["Yzekeil", "Yzequiel", "Akyo", "Charmain ", "Charmayne", "Andrada", "Jaymark", "Jay-Mark"]) expect(src).not.toContain(bad);
 });
 

@@ -16,14 +16,15 @@ export interface SpokenNames {
 
 export const DEFAULT_SPOKEN: SpokenNames = {
   zeke: "Zeek",
-  akio: "Ah-kee-oh",
-  yzekiel: "Ee-zeh-kee-el",
-  andrade: "An-drah-deh",
-  charmaine: "Shar-mayn",
+  // Normal spellings: they match how Papa says the names in his voice sample.
+  akio: "Akio",
+  yzekiel: "Yzekiel",
+  andrade: "Andrade",
+  charmaine: "Charmaine",
   jayMark: "Jay Mark",
 };
 
-const KEY = "zeke.spokenNames.v1";
+const KEY = "zeke.spokenNames.v2"; // v2: normal spellings (old phonetic ones are not reused)
 export const spokenStore = createStore<SpokenNames>(DEFAULT_SPOKEN);
 let loaded = false;
 function ensure() {

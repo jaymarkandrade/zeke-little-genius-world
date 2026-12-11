@@ -3,8 +3,7 @@
 export const FAMILY = {
   child: {
     nickname: "Zeke",
-    first: "Akio",
-    middle: "Yzekiel",
+    first: "Akio Yzekiel", // two-word first name
     middleInitial: "G.",
     last: "Andrade",
     full: "Akio Yzekiel G. Andrade",

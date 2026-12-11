@@ -12,7 +12,7 @@ time you change something.**
 |---|---|
 | Status | Complete and tested. Hosted on GitHub Pages (see Hosting). |
 | Content | 20 categories, ~130 games, parent dashboard, offline mode, install as an app |
-| Teacher voice | Papa's cloned voice: 2,077 clips in `public/audio/voice/` (31 MB) |
+| Teacher voice | Papa's cloned voice: 2,244 clips in `public/audio/voice/`; every spoken sentence has a clip (checked 2026-12-11) |
 | Real sounds | 57 recordings (animals, vehicles, nature, instruments), credits in `docs/AUDIO-CREDITS.md` |
 | Tests | ~1,550 checks, all passing (last full run 2026-12-08) |
 | Hosting | **GitHub Pages**: https://jaymarkandrade.github.io/zeke-little-genius-world/ — built by `.github/workflows/pages.yml` on every push to `main`. Also works on Vercel (`vercel.json`) / Netlify (`public/_headers`) |
@@ -115,6 +115,14 @@ separately if you want to make new voice lines later.
 - Some sounds are stand-ins: "monkey" is a gibbon hoot; police/fire sirens are European-style.
 - Weakest drawings: modern jeepney looks like a bus; the eagle.
 - The cloned voice may occasionally stress a word oddly — redo single lines as above.
+- Voice spelling rules live in `scripts/voice-sentences.mjs` (they change the VOICE only, never the screen text):
+  Zeke → "Zeek"; CAPITAL words → normal case (otherwise they are spelled out letter by letter);
+  Yzekiel → "Ezekiel" (Papa approved 2026-12-10). Names use normal spellings — made-up phonetic
+  spellings like "Ah-kee-oh" came out wrong.
+- Voice checking tools are in `..\zeke-voice\` (see its STATUS.md): `scan.py` + `judge.py` (does each clip say
+  the right words?), `voicecheck.py` (does it sound like Papa?), `redo.py` (remake a list, best of N tries).
+- A few letter/sound clips are still judged slightly off by the checker but are understandable:
+  "Ay", "Eye", "Toooot", "Whoooosh", "Tick tock", "Brrrm", "the bangka", "the ferry".
 - Lines added in future need a new voice run (otherwise the device's male voice speaks them).
 - Real-device testing (iPad, Android tablet) only done in simulators so far.
 - Ideas: numbers beyond 20, Filipino words, phonics, story time.
@@ -127,6 +135,7 @@ Newest first. One line per change: date — what changed — where.
 
 | Date | Change | Where |
 |---|---|---|
+| 2026-12-11 | Voice fix pass: 493 clips remade + 88 retried — names, CAPITAL words that were spelled out ("E-Y-E-S"), mispronounced words ("move" for mouth), 178 lines that used the device voice, 1 broken clip. "Akio Yzekiel" is the FIRST name (two words); "middle name" removed from the app. Names use normal spellings | `public/audio/voice/`, `src/modules/name/`, `src/services/names.ts`, `scripts/voice-sentences.mjs` |
 | 2026-12-09 | GitHub Pages hosting: app works under a sub-folder (`BASE_PATH`), build-and-publish workflow, offline/voice/sounds verified under `/zeke-little-genius-world/` | `next.config.ts`, `src/utils/base.ts`, `public/sw.js`, `.github/workflows/pages.yml` |
 | 2026-12-08 | Cleanup before hosting: removed unused code (7 unused drawings, 8 unused helpers), editor config untracked, `npm start` no longer downloads a server, added `npm run find-unused`, this tracker | `src/`, `package.json`, `.gitignore`, `TRACKER.md` |
 | 2026-12-08 | Teacher voice finished: 2,077 clips in Papa's cloned voice; device voice fallback is male; clips play at natural speed | `public/audio/voice/`, `src/services/audio/audio-manager.ts` |

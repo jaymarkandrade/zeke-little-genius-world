@@ -22,6 +22,11 @@ for (const c of CATEGORIES) {
 const SAY = [
   [/\bZeke\b/g, "Zeek"],
   [/\bZeek\b/g, "Zeek"],
+  // Words in CAPITALS ("These are your EYES!") get spelled out letter by letter: say them as words.
+  // Real abbreviations stay as they are.
+  [/\b[A-Z]{2,}\b/g, (w) => (["ABC", "SUV", "UV"].includes(w) ? w : w[0] + w.slice(1).toLowerCase())],
+  // Papa approved (2026-12-10): the voice only says Yzekiel clearly when written "Ezekiel".
+  [/\bYzekiel\b/g, "Ezekiel"],
 ];
 const sayFor = (t) => SAY.reduce((s, [re, to]) => s.replace(re, to), t);
 

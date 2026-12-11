@@ -184,7 +184,7 @@ export const CATEGORIES: Category[] = [
       { id: "find", title: "Find My Name", intro: "Can you find your name?", art: "zekeFace" },
       { id: "missing", title: "Missing Letter", intro: "Which letter is missing?", art: "queen" },
       { id: "case", title: "Big and Small", intro: "Match big and small letters!", art: "ball" },
-      { id: "akio", title: "My First Name", intro: "Let's learn your first name, Akio!", art: "kite" },
+      { id: "akio", title: "My First Name", intro: "Let's learn your first name, Akio Yzekiel!", art: "kite" },
       { id: "full", title: "My Whole Name", intro: "This is your whole name!", art: "zekeFace" },
       { id: "trace", title: "Trace My Name", intro: "Let's trace your name!", art: "crayon" },
       { id: "letters", title: "Letters in My Name", intro: "Which letter is in your name?", art: "zebra" },

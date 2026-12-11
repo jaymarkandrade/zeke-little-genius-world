@@ -56,6 +56,8 @@ test("my name: full name shows every part spelled correctly", async ({ page }) =
   await expect(page.locator("main")).toContainText("YZEKIEL");
   await expect(page.locator("main")).toContainText("G.");
   await expect(page.locator("main")).toContainText("ANDRADE");
+  await expect(page.locator("main")).not.toContainText(/middle name/i);
+  await expect(page.locator(`[data-word="YZEKIEL"]`)).toContainText(/first name/i);
 });
 
 test("family: Mama, Zeke, Papa with full names", async ({ page }) => {

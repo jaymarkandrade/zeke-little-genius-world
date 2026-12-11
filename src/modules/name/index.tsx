@@ -30,8 +30,8 @@ const WORDS = () => {
   const s = spoken();
   return {
     ZEKE: { say: s.zeke, about: `Your name is ${s.zeke}!` },
-    AKIO: { say: s.akio, about: `Akio is your first name!`.replace("Akio", s.akio) },
-    YZEKIEL: { say: s.yzekiel, about: `${s.yzekiel} is your middle name!` },
+    AKIO: { say: s.akio, about: `${s.akio} ${s.yzekiel} is your first name!` },
+    YZEKIEL: { say: s.yzekiel, about: `${s.akio} ${s.yzekiel} is your first name!` },
     G: { say: "Jee", about: "G is your middle initial!" },
     ANDRADE: { say: s.andrade, about: `${s.andrade} is your family name, just like Mama and Papa!` },
   } as Record<string, { say: string; about: string }>;
@@ -256,7 +256,7 @@ function FullName() {
               className={`rounded-3xl bg-white px-3 py-3 shadow-pop sm:px-5 ${sel === p.k ? "ring-[5px] ring-sun" : ""} ${seen.has(p.k) ? "" : ""}`}
             >
               <Big ch={p.w} i={i} className="text-3xl tracking-wide xs:text-4xl sm:text-6xl" />
-              <div className="mt-1 text-xs font-bold uppercase text-ink-soft sm:text-sm">{["first name", "middle name", "middle initial", "family name"][i]}</div>
+              <div className="mt-1 text-xs font-bold uppercase text-ink-soft sm:text-sm">{["first name", "first name", "middle initial", "family name"][i]}</div>
             </motion.button>
           ))}
         </div>
